@@ -9,6 +9,8 @@
 <meta property="og:title" content="피그몽 | 숙소 예약 링크">
 <meta property="og:description" content="숨은 숙소·로컬 코스만 모아요. 예약은 플랫폼별 최저가로 한 번에 확인하세요.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="profile.jpg">
 <style>
@@ -21,7 +23,7 @@
   html,body{margin:0; padding:0; background:#EEF0F7;}
   body{
     color:var(--ink);
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,sans-serif;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",Roboto,sans-serif;
     -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
     line-height:1.4;
   }
@@ -278,6 +280,23 @@
   function norm(s){
     return String(s || "").toLowerCase().replace(/[\s·.\-_/]/g, "");
   }
+  function tokens(s){
+    return String(s || "").toLowerCase().split(/[\s·.\-_/,()]+/).map(norm).filter(Boolean);
+  }
+  /* 검색: 검색어를 공백 단위로 나눠, 모든 단어가 숙소 정보의 어느 단어에라도 들어 있으면 매칭.
+     (예: '남해'가 '전남 해남'에 잘못 걸리지 않도록 단어 경계 기준으로 비교) */
+  function matches(hayTokens, query){
+    var qs = tokens(query);
+    if(!qs.length) return true;
+    for(var i=0;i<qs.length;i++){
+      var ok = false;
+      for(var j=0;j<hayTokens.length;j++){
+        if(hayTokens[j].indexOf(qs[i]) !== -1){ ok = true; break; }
+      }
+      if(!ok) return false;
+    }
+    return true;
+  }
   function orderedLinks(stay){
     var list = Array.isArray(stay.links) ? stay.links.slice() : [];
     return list.sort(function(a,b){
@@ -297,12 +316,12 @@
     var stays = data.stays || [];
 
     function applyFilter(){
-      var key = norm(q.value);
+      var key = q.value.trim();
       var shown = [];
       for(var i=0;i<stays.length;i++){
         var s = stays[i];
-        var hay = norm([s.title, s.name, s.region, s.hook, s.search].join(" "));
-        if(!key || hay.indexOf(key) !== -1) shown.push(s);
+        var hay = tokens([s.title, s.name, s.region, s.hook, s.search].join(" "));
+        if(matches(hay, key)) shown.push(s);
       }
       var html = "";
       for(var j=0;j<shown.length;j++){
@@ -313,7 +332,7 @@
           var pf = PLATFORMS[links[k].platform];
           if(pf) chips += '<span class="chip ' + esc(links[k].platform) + '">' + esc(pf.short) + '</span>';
         }
-        var multi = links.length > 1 ? '<span class="multi-pill">' + links.length + '개 플랫폼 비교</span>' : "";
+        var multi = links.length > 1 ? '<span class="multi-pill">' + links.length + '곳 비교</span>' : "";
         html +=
           '<a class="card" href="?id=' + encodeURIComponent(st.id) + '">' +
             '<div class="thumb">' +
