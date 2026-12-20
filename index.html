@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>피그몽 | 숙소 예약 링크</title>
+<meta name="description" content="피그몽이 고른 숨은 숙소의 예약 링크 모음 — 쿠팡트래블·마이리얼트립·여기어때·NOL 최저가를 한 화면에서 비교하세요.">
+<meta name="theme-color" content="#FBF7F4">
+<meta property="og:title" content="피그몽 | 숙소 예약 링크">
+<meta property="og:description" content="숨은 숙소·로컬 코스만 모아요. 예약은 플랫폼별 최저가로 한 번에 확인하세요.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="profile.jpg">
+<style>
+  :root{
+    --ink:#1E1B2E; --ink2:#55506B; --ink3:#8D88A3;
+    --card:#fff; --line:#ECE8F3;
+    --nol:#6D3BF5; --yeogi:#FF3478; --coupang:#E52528; --myrealtrip:#0E8CF2;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; background:#EEF0F7;}
+  body{
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
+    line-height:1.4;
+  }
+  a{color:inherit;}
+  img{display:block;}
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100vh; min-height:100dvh;
+    padding:0 16px calc(24px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 46% at 50% -6%, #FFE5D3 0%, rgba(255,229,211,0) 62%),
+      radial-gradient(90% 36% at 96% 8%, #E6E0FF 0%, rgba(230,224,255,0) 72%),
+      linear-gradient(180deg,#FBF7F3 0%, #F4F5FB 52%, #ECEEF6 100%);
+    background-attachment:fixed;
+  }
+  [hidden]{display:none !important;}
+
+  /* ---------- list view ---------- */
+  .profile{padding:34px 4px 18px; text-align:center;}
+  .avatar{
+    width:88px; height:88px; border-radius:28px; object-fit:cover; margin:0 auto;
+    border:3px solid #fff; box-shadow:0 12px 26px rgba(60,30,80,.18);
+  }
+  .profile h1{margin:14px 0 5px; font-size:19px; font-weight:800; letter-spacing:-.03em;}
+  .profile p{margin:0; font-size:13px; color:var(--ink2); font-weight:500; letter-spacing:-.01em;}
+
+  .search{
+    display:flex; align-items:center; gap:8px; height:54px; padding:0 8px 0 14px;
+    background:#fff; border:1.5px solid #EDE8F4; border-radius:18px;
+    box-shadow:0 6px 18px rgba(48,32,90,.06);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .search:focus-within{border-color:#F3B79E; box-shadow:0 6px 20px rgba(240,120,70,.15);}
+  .search svg{flex:none; width:19px; height:19px; color:#A6A1BB;}
+  .search input{
+    flex:1; min-width:0; height:100%; border:0; outline:0; background:transparent;
+    font:inherit; font-size:15px; font-weight:600; color:var(--ink); letter-spacing:-.01em;
+  }
+  .search input::placeholder{color:#A9A5BC; font-size:13px; font-weight:500; letter-spacing:-.02em;}
+  .search input::-webkit-search-cancel-button{display:none;}
+  .clear{
+    flex:none; width:34px; height:34px; border:0; border-radius:50%; background:#F1EEF7;
+    color:#7E7994; font-size:16px; line-height:1; cursor:pointer; display:grid; place-items:center;
+  }
+
+  .row-head{display:flex; align-items:baseline; justify-content:space-between; padding:20px 4px 10px;}
+  .row-head h2{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em;}
+  .row-head span{font-size:12.5px; color:var(--ink3); font-weight:700;}
+
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+  .card{
+    display:flex; flex-direction:column; text-decoration:none; overflow:hidden;
+    background:var(--card); border-radius:18px;
+    box-shadow:0 4px 14px rgba(40,28,80,.07);
+    transition:transform .12s ease;
+  }
+  .card:active{transform:scale(.98);}
+  .thumb{position:relative; aspect-ratio:1/1; background:#ECE9F4; overflow:hidden;}
+  .thumb img{width:100%; height:100%; object-fit:cover;}
+  .no-pill{
+    position:absolute; left:8px; top:8px; padding:3px 8px; border-radius:999px;
+    background:rgba(20,16,36,.58); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+    color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.03em;
+  }
+  .multi-pill{
+    position:absolute; right:8px; top:8px; padding:3px 8px; border-radius:999px;
+    background:rgba(255,255,255,.94); color:#3A3450; font-size:10.5px; font-weight:800;
+    box-shadow:0 2px 8px rgba(30,20,60,.15);
+  }
+  .card-body{padding:10px 10px 12px; display:flex; flex-direction:column; gap:6px;}
+  .card-title{margin:0; font-size:13.5px; font-weight:700; line-height:1.32; letter-spacing:-.025em;}
+  .chips{display:flex; flex-wrap:wrap; gap:4px;}
+  .chip{font-size:10.5px; font-weight:800; padding:2.5px 6px; border-radius:6px; line-height:1.25; letter-spacing:-.01em;}
+  .chip.nol{background:#EFE8FF; color:#5626D6;}
+  .chip.yeogi{background:#FFE8F1; color:#D3226A;}
+  .chip.coupang{background:#FFECE9; color:#C9231C;}
+  .chip.myrealtrip{background:#E5F4FF; color:#0773C8;}
+
+  .empty{margin:34px 8px 10px; text-align:center; font-size:13.5px; color:var(--ink2); line-height:1.7; font-weight:600;}
+  .empty span{display:block; margin-top:4px; font-size:12px; color:var(--ink3); font-weight:500;}
+
+  /* ---------- detail view ---------- */
+  .detail-top{display:flex; align-items:center; justify-content:space-between; padding:16px 2px 12px;}
+  .back{
+    display:inline-flex; align-items:center; gap:5px; padding:8px 13px 8px 10px; border-radius:999px;
+    background:rgba(255,255,255,.78); border:1px solid var(--line);
+    font-size:13px; font-weight:700; color:var(--ink2); text-decoration:none; letter-spacing:-.01em;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  }
+  .brand-mini{display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--ink3); text-decoration:none;}
+  .brand-mini img{width:24px; height:24px; border-radius:8px;}
+
+  .hero{
+    position:relative; border-radius:24px; overflow:hidden; aspect-ratio:4/3;
+    background:#ECE9F4; box-shadow:0 16px 32px rgba(40,25,80,.16);
+  }
+  .hero img{width:100%; height:100%; object-fit:cover;}
+  .hero::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:46%; pointer-events:none;
+    background:linear-gradient(180deg, rgba(16,12,30,0) 0%, rgba(16,12,30,.58) 100%);
+  }
+  .no-badge{
+    position:absolute; left:14px; top:14px; z-index:1; padding:5px 11px; border-radius:999px;
+    background:rgba(255,255,255,.94); color:#231E36; font-size:12.5px; font-weight:800; letter-spacing:.02em;
+    box-shadow:0 4px 12px rgba(20,12,40,.18);
+  }
+  .region{
+    position:absolute; left:16px; bottom:13px; z-index:1; display:flex; align-items:center; gap:5px;
+    color:#fff; font-size:13px; font-weight:700; letter-spacing:-.01em; text-shadow:0 1px 6px rgba(0,0,0,.35);
+  }
+  .region svg{width:14px; height:14px;}
+
+  .d-title{margin:18px 4px 6px; font-size:23px; font-weight:800; letter-spacing:-.035em; line-height:1.25;}
+  .d-hook{margin:0 4px; font-size:15px; font-weight:600; color:#4C4766; line-height:1.5; letter-spacing:-.015em;}
+
+  .links{display:flex; flex-direction:column; gap:10px; margin-top:22px;}
+  .link-btn{
+    display:flex; align-items:center; gap:12px; min-height:62px; padding:0 16px 0 14px;
+    border-radius:18px; color:#fff; text-decoration:none; font-weight:800; font-size:16.5px; letter-spacing:-.02em;
+    box-shadow:0 10px 20px rgba(40,25,80,.16); transition:transform .12s ease, filter .12s ease;
+  }
+  .link-btn:active{transform:translateY(1px) scale(.99); filter:brightness(.95);}
+  .link-btn .mark{
+    flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(255,255,255,.22); font-size:15px; font-weight:800; letter-spacing:0;
+  }
+  .link-btn .label{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .link-btn .arrow{flex:none; opacity:.9;}
+  .link-btn.nol{background:linear-gradient(135deg,#8449FF 0%,#5A24E6 100%);}
+  .link-btn.yeogi{background:linear-gradient(135deg,#FF5D90 0%,#F32569 100%);}
+  .link-btn.coupang{background:linear-gradient(135deg,#FF6A3D 0%,#E1262A 100%);}
+  .link-btn.myrealtrip{background:linear-gradient(135deg,#2CB7FF 0%,#0A7BEB 100%);}
+
+  .link-note{display:flex; align-items:center; justify-content:center; gap:5px; margin:13px 0 0; font-size:11.5px; color:var(--ink3); font-weight:600; letter-spacing:-.01em;}
+  .link-note svg{flex:none; width:12px; height:12px;}
+
+  .all-link{
+    display:flex; align-items:center; justify-content:center; gap:5px; height:52px; margin-top:16px;
+    border-radius:16px; background:rgba(255,255,255,.78); border:1.5px solid var(--line);
+    color:var(--ink2); font-size:14px; font-weight:800; text-decoration:none; letter-spacing:-.01em;
+  }
+  .all-link:active{background:#fff;}
+
+  /* ---------- footer disclosure ---------- */
+  .disc{margin:26px 6px 0; text-align:center; font-size:11px; line-height:1.7; color:#918CA6; letter-spacing:-.01em; font-weight:500;}
+  .disc p{margin:0;}
+
+  .missing{margin:40px 10px; text-align:center; font-size:14px; color:var(--ink2); font-weight:600; line-height:1.7;}
+  .missing a{display:inline-block; margin-top:12px; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid var(--line); text-decoration:none; font-weight:800; font-size:13.5px; color:var(--ink);}
+
+  @media (min-width:400px){
+    .card-title{font-size:14px;}
+    .profile h1{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ LIST VIEW ============ -->
+  <main id="listView" hidden>
+    <header class="profile">
+      <img class="avatar" src="profile.jpg" alt="피그몽 프로필" width="88" height="88">
+      <h1 id="pName">피그몽 | 국내여행 · 숨은 숙소</h1>
+      <p id="pTagline">남들 다 아는 곳 말고, 숨은 숙소·로컬 코스만 모아요</p>
+    </header>
+
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
+      </svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+             placeholder="지역·숙소명 검색 (예: 보령, 이천, 남해)" aria-label="숙소 검색">
+      <button id="qClear" class="clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+
+    <div class="row-head">
+      <h2>추천 숙소 모음 🏨</h2>
+      <span id="countText"></span>
+    </div>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <p id="empty" class="empty" hidden>검색 결과가 없어요.<span>다른 지역명이나 숙소명으로 찾아보세요</span></p>
+
+    <footer class="disc"><p id="discList"></p></footer>
+  </main>
+
+  <!-- ============ DETAIL VIEW ============ -->
+  <main id="detailView" hidden>
+    <div class="detail-top">
+      <a class="back" href="./" aria-label="전체 숙소 목록으로">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        전체 숙소
+      </a>
+      <a class="brand-mini" href="./"><img src="profile.jpg" alt="" width="24" height="24">피그몽 숙소</a>
+    </div>
+
+    <article id="stayArticle">
+      <div class="hero">
+        <img id="dImg" src="" alt="">
+        <span id="dNo" class="no-badge"></span>
+        <span id="dRegion" class="region">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span id="dRegionText"></span>
+        </span>
+      </div>
+
+      <h1 id="dTitle" class="d-title"></h1>
+      <p id="dHook" class="d-hook"></p>
+
+      <div id="dLinks" class="links"></div>
+
+      <p class="link-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        제휴 예약 사이트로 이동하며 새 창에서 열려요
+      </p>
+    </article>
+
+    <p id="missing" class="missing" hidden>해당 번호의 숙소를 찾을 수 없어요.<br><a href="./">전체 숙소 보기</a></p>
+
+    <a class="all-link" href="./">전체 숙소 목록 보기</a>
+
+    <footer class="disc"><p id="discDetail"></p></footer>
+  </main>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 플랫폼 정의 — 버튼은 항상 이 순서: NOL → 여기어때 → 쿠팡트래블 → 마이리얼트립 */
+  var PLATFORMS = {
+    nol:        { name:"NOL(야놀자)",  short:"NOL",       label:"NOL(야놀자) 예약하기",    mark:"N" },
+    yeogi:      { name:"여기어때",      short:"여기어때",  label:"여기어때 예약하기",       mark:"여" },
+    coupang:    { name:"쿠팡트래블",    short:"쿠팡",      label:"쿠팡트래블 최저가 보기",  mark:"쿠" },
+    myrealtrip: { name:"마이리얼트립",  short:"리얼트립",  label:"마이리얼트립 예약하기",   mark:"리" }
+  };
+  var ORDER = ["nol","yeogi","coupang","myrealtrip"];
+  var DEFAULT_DISCLOSURE = "쿠팡 파트너스, 마이리얼트립, 여기어때, NOL mate 활동의 일환으로 일정 수수료를 제공받습니다.";
+
+  var listView = document.getElementById("listView");
+  var detailView = document.getElementById("detailView");
+  var grid = document.getElementById("grid");
+  var emptyEl = document.getElementById("empty");
+  var countText = document.getElementById("countText");
+  var q = document.getElementById("q");
+  var qClear = document.getElementById("qClear");
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+    });
+  }
+  function norm(s){
+    return String(s || "").toLowerCase().replace(/[\s·.\-_/]/g, "");
+  }
+  function orderedLinks(stay){
+    var list = Array.isArray(stay.links) ? stay.links.slice() : [];
+    return list.sort(function(a,b){
+      return ORDER.indexOf(a.platform) - ORDER.indexOf(b.platform);
+    });
+  }
+  function queryId(){
+    var p = new URLSearchParams(location.search);
+    var raw = p.get("id");
+    if(raw == null || raw === "") return null;
+    var n = parseInt(raw, 10);
+    return isNaN(n) ? "" : String(n);
+  }
+
+  function renderList(data){
+    document.title = "피그몽 | 숙소 예약 링크";
+    var stays = data.stays || [];
+
+    function applyFilter(){
+      var key = norm(q.value);
+      var shown = [];
+      for(var i=0;i<stays.length;i++){
+        var s = stays[i];
+        var hay = norm([s.title, s.name, s.region, s.hook, s.search].join(" "));
+        if(!key || hay.indexOf(key) !== -1) shown.push(s);
+      }
+      var html = "";
+      for(var j=0;j<shown.length;j++){
+        var st = shown[j];
+        var links = orderedLinks(st);
+        var chips = "";
+        for(var k=0;k<links.length;k++){
+          var pf = PLATFORMS[links[k].platform];
+          if(pf) chips += '<span class="chip ' + esc(links[k].platform) + '">' + esc(pf.short) + '</span>';
+        }
+        var multi = links.length > 1 ? '<span class="multi-pill">' + links.length + '개 플랫폼 비교</span>' : "";
+        html +=
+          '<a class="card" href="?id=' + encodeURIComponent(st.id) + '">' +
+            '<div class="thumb">' +
+              '<img src="' + esc(st.image) + '" alt="' + esc(st.title) + '" loading="lazy" decoding="async" width="720" height="720">' +
+              '<span class="no-pill">NO.' + esc(st.no) + '</span>' + multi +
+            '</div>' +
+            '<div class="card-body">' +
+              '<p class="card-title">' + esc(st.title) + '</p>' +
+              '<div class="chips">' + chips + '</div>' +
+            '</div>' +
+          '</a>';
+      }
+      grid.innerHTML = html;
+      grid.hidden = shown.length === 0;
+      emptyEl.hidden = shown.length !== 0;
+      countText.textContent = (key ? "검색 " : "총 ") + shown.length + "곳";
+      qClear.hidden = !q.value;
+    }
+
+    q.addEventListener("input", applyFilter);
+    qClear.addEventListener("click", function(){ q.value = ""; applyFilter(); q.focus(); });
+    applyFilter();
+
+    listView.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function renderDetail(stay, data){
+    document.title = stay.title + " | 피그몽 숙소";
+    document.getElementById("dImg").src = stay.image;
+    document.getElementById("dImg").alt = stay.title;
+    document.getElementById("dNo").textContent = "NO." + stay.no;
+    document.getElementById("dRegionText").textContent = stay.region || "";
+    document.getElementById("dTitle").textContent = stay.title;
+    document.getElementById("dHook").textContent = stay.hook || "";
+
+    var links = orderedLinks(stay);
+    var html = "";
+    for(var i=0;i<links.length;i++){
+      var l = links[i];
+      var pf = PLATFORMS[l.platform];
+      if(!pf || !l.url) continue;
+      html +=
+        '<a class="link-btn ' + esc(l.platform) + '" href="' + esc(l.url) + '" target="_blank" rel="noopener sponsored" ' +
+          'aria-label="' + esc(pf.label + " (새 창)") + '">' +
+          '<span class="mark" aria-hidden="true">' + esc(pf.mark) + '</span>' +
+          '<span class="label">' + esc(pf.label) + '</span>' +
+          '<svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>' +
+        '</a>';
+    }
+    document.getElementById("dLinks").innerHTML = html;
+    document.getElementById("missing").hidden = links.length !== 0;
+    detailView.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function renderMissing(data){
+    document.title = "숙소를 찾을 수 없어요 | 피그몽 숙소";
+    document.getElementById("stayArticle").hidden = true;
+    document.getElementById("missing").hidden = false;
+    detailView.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  fetch("stays.json", {cache:"no-cache"})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(data){
+      var disc = data.disclosure || DEFAULT_DISCLOSURE;
+      document.getElementById("discList").textContent = "※ " + disc;
+      document.getElementById("discDetail").textContent = "※ " + disc;
+      if(data.profile){
+        if(data.profile.name) document.getElementById("pName").textContent = data.profile.name;
+        if(data.profile.tagline) document.getElementById("pTagline").textContent = data.profile.tagline;
+      }
+      var id = queryId();
+      if(id === null){
+        renderList(data);
+        return;
+      }
+      var stay = null;
+      for(var i=0;i<data.stays.length;i++){
+        if(String(data.stays[i].id) === id){ stay = data.stays[i]; break; }
+      }
+      if(stay) renderDetail(stay, data);
+      else renderMissing(data);
+    })
+    .catch(function(err){
+      listView.hidden = false;
+      countText.textContent = "";
+      grid.innerHTML = "";
+      emptyEl.hidden = false;
+      emptyEl.innerHTML = "숙소 정보를 불러오지 못했어요.<span>잠시 후 새로고침해 주세요 (" + esc(err.message) + ")</span>";
+    });
+})();
+</script>
+</body>
+</html>

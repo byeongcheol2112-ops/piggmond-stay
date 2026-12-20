@@ -1,0 +1,472 @@
+{
+ "updated": "2026-12-21",
+ "profile": {
+  "name": "피그몽 | 국내여행 · 숨은 숙소",
+  "tagline": "남들 다 아는 곳 말고, 숨은 숙소·로컬 코스만 모아요"
+ },
+ "disclosure": "쿠팡 파트너스, 마이리얼트립, 여기어때, NOL mate 활동의 일환으로 일정 수수료를 제공받습니다.",
+ "platformOrder": [
+  "nol",
+  "yeogi",
+  "coupang",
+  "myrealtrip"
+ ],
+ "stays": [
+  {
+   "id": 28,
+   "no": "28",
+   "title": "28. 남해 여여담",
+   "name": "남해 여여담",
+   "region": "경남 남해",
+   "hook": "주귀섬 위 통창 오션뷰 · 테라스 노천탕",
+   "image": "img/28.jpg",
+   "search": "여여담 주귀섬 문항 설천 남해",
+   "links": [
+    {
+     "platform": "myrealtrip",
+     "url": "https://myrealt.rip/1HJVqca"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "no": "27",
+   "title": "27. 이천 아늑에어",
+   "name": "이천 아늑에어",
+   "region": "경기 이천",
+   "hook": "설봉공원 산책로 앞 · 조용한 숨은 숙소",
+   "image": "img/27.jpg",
+   "search": "아늑에어 아늑 설봉공원 설봉호수 이천",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jBpNQ8I8se"
+    },
+    {
+     "platform": "myrealtrip",
+     "url": "https://myrealt.rip/1Ht9Gc8"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "no": "26",
+   "title": "26. 보령 하운드호텔",
+   "name": "보령 하운드호텔",
+   "region": "충남 보령",
+   "hook": "대천해수욕장 바로 앞 파노라마 오션뷰",
+   "image": "img/26.jpg",
+   "search": "하운드 하운드호텔 대천 대천해수욕장 보령",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jBpLUhivE4"
+    },
+    {
+     "platform": "myrealtrip",
+     "url": "https://myrealt.rip/1Ht7se8"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "no": "25",
+   "title": "25. 서천 춘장대 노을",
+   "name": "서천 춘장대 노을",
+   "region": "충남 서천",
+   "hook": "춘장대해변 도보 0.6km · 겨울 노을",
+   "image": "img/25.jpg",
+   "search": "춘장대 카멜리아 라온펠리스 서천",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jyo5QXaIAC"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "no": "24",
+   "title": "24. 동해 어달 오션뷰",
+   "name": "동해 어달 오션뷰",
+   "region": "강원 동해",
+   "hook": "어달해변 파도 10걸음 펜션",
+   "image": "img/24.jpg",
+   "search": "어달해변 묵호 동해",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jykO6dV6NU"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "no": "23",
+   "title": "23. 고창 구시포 노을",
+   "name": "고창 구시포 노을",
+   "region": "전북 고창",
+   "hook": "구시포 바다 앞 8만원대 펜션",
+   "image": "img/23.jpg",
+   "search": "행복충전펜션 구시포 고창",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/judcahVIZM"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "no": "22",
+   "title": "22. 완도 명사십리",
+   "name": "완도 명사십리",
+   "region": "전남 완도",
+   "hook": "신지도 명사십리 풀빌라 · 10만원대",
+   "image": "img/22.jpg",
+   "search": "더편안호텔리조트 완도 신지 명사십리",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jq4Zz9lbum"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "no": "21",
+   "title": "21. 해남 땅끝 펜션",
+   "name": "해남 땅끝 펜션",
+   "region": "전남 해남",
+   "hook": "통창 오션뷰 · 2인 10만원대",
+   "image": "img/21.jpg",
+   "search": "땅끝풍경펜션 해남",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jpbgZWaL48"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "no": "20",
+   "title": "20. 보령 비체팰리스",
+   "name": "보령 비체팰리스",
+   "region": "충남 보령",
+   "hook": "무창포 오션뷰 27평 · 4인",
+   "image": "img/20.jpg",
+   "search": "비체팰리스 무창포 보령",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jnLp4LJGHk"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "no": "19",
+   "title": "19. 보령 무창포 사제스힐",
+   "name": "보령 무창포 사제스힐",
+   "region": "충남 보령",
+   "hook": "전 객실 오션뷰 · 무창포 바다",
+   "image": "img/19.jpg",
+   "search": "무창포 사제스힐 보령",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jnPopfPtZY"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "no": "18",
+   "title": "18. 속초 설악 쏘라노",
+   "name": "속초 설악 쏘라노",
+   "region": "강원 속초",
+   "hook": "설악 워터피아 온천 · 조식",
+   "image": "img/18.jpg",
+   "search": "한화리조트 설악 쏘라노 속초 워터피아",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jkOsU4Cq7w"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "no": "17",
+   "title": "17. 제주 하도 오션뷰",
+   "name": "제주 하도 오션뷰",
+   "region": "제주",
+   "hook": "하도 바다뷰 · 8만원대 호텔",
+   "image": "img/17.jpg",
+   "search": "제주 하도 종달",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jkjsZL74ai"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "no": "16",
+   "title": "16. 고흥 발포 오션뷰",
+   "name": "고흥 발포 오션뷰",
+   "region": "전남 고흥",
+   "hook": "발포항 물김 포구 · 8만원대 오션뷰",
+   "image": "img/16.jpg",
+   "search": "고흥 발포",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jiFBZTakYm"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "no": "15",
+   "title": "15. 울진 후포 오션뷰",
+   "name": "울진 후포 오션뷰",
+   "region": "경북 울진",
+   "hook": "후포 앞 바다 전망 · 6만원대",
+   "image": "img/15.jpg",
+   "search": "울진 후포 고래이야기",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jfMRHXo2yy"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "no": "14",
+   "title": "14. 장흥 스파리조트 안단테",
+   "name": "장흥 스파리조트 안단테",
+   "region": "전남 장흥",
+   "hook": "해수녹차탕 오션뷰 사우나 · 스파",
+   "image": "img/14.jpg",
+   "search": "안단테 스파리조트 장흥",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jfB3M3VakC"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "no": "13",
+   "title": "13. 삼척 펜션휴가",
+   "name": "삼척 펜션휴가",
+   "region": "강원 삼척",
+   "hook": "대금 몽돌해변 앞 · 월풀스파",
+   "image": "img/13.jpg",
+   "search": "펜션휴가 대금 몽돌 삼척",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jdOLd1IlJ6"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "no": "12",
+   "title": "12. 삼척 씨엔블루",
+   "name": "삼척 씨엔블루",
+   "region": "강원 삼척",
+   "hook": "절벽 위 전 객실 오션뷰 · 테라스 바비큐",
+   "image": "img/12.jpg",
+   "search": "씨엔블루 비화항 삼척",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jdOhlgHj2q"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "no": "11",
+   "title": "11. 삼척 모모 오션뷰",
+   "name": "삼척 모모 오션뷰",
+   "region": "강원 삼척",
+   "hook": "삼척 바다 전망 오션뷰",
+   "image": "img/11.jpg",
+   "search": "삼척 모모",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jcgURYzfI4"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "no": "10",
+   "title": "10. 부안 모항 오션뷰",
+   "name": "부안 모항 오션뷰",
+   "region": "전북 부안",
+   "hook": "모항항 바다 전망 · 솔섬 낙조",
+   "image": "img/10.jpg",
+   "search": "부안 모항 해나루",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jaIA2SPOzA"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "no": "09",
+   "title": "09. 영덕 오션뷰",
+   "name": "영덕 오션뷰",
+   "region": "경북 영덕",
+   "hook": "강구항 항구뷰 · 5만원대 · 50% 특가",
+   "image": "img/09.jpg",
+   "search": "영덕 강구항 대게",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/i8Pds9hJp6"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "no": "08",
+   "title": "08. 울산 정자 오션뷰",
+   "name": "울산 정자 오션뷰",
+   "region": "울산",
+   "hook": "정자 오션뷰 · 6만원대 특가",
+   "image": "img/08.jpg",
+   "search": "울산 정자 오션뷰",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/i7bSyor4fs"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "no": "07",
+   "title": "07. 통영 오션뷰",
+   "name": "통영 오션뷰",
+   "region": "경남 통영",
+   "hook": "미륵산 케이블카 150m · 30% 특가",
+   "image": "img/07.jpg",
+   "search": "통영 미륵산 케이블카",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/i5uW2rfnJQ"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "no": "06",
+   "title": "06. 부산 오시리아",
+   "name": "부산 오시리아",
+   "region": "부산 기장",
+   "hook": "22평 오션뷰 레지던스 · 35% 특가",
+   "image": "img/06.jpg",
+   "search": "오시리아 뉴시즈 기장 부산",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/i3RcROh9Yi"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "no": "05",
+   "title": "05. 남해 까사마르",
+   "name": "남해 까사마르",
+   "region": "경남 남해",
+   "hook": "오션뷰 스파펜션 · 9만원대",
+   "image": "img/05.jpg",
+   "search": "까사마르 스파펜션 남해",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/iYQ6qd5OZE"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "no": "04",
+   "title": "04. 강릉 스카이베이",
+   "name": "강릉 스카이베이",
+   "region": "강원 강릉",
+   "hook": "경포해변 오션뷰 호텔",
+   "image": "img/04.jpg",
+   "search": "스카이베이 경포 강릉",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/iVzwqCmrwi"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "no": "03",
+   "title": "03. 여수 히든베이",
+   "name": "여수 히든베이",
+   "region": "전남 여수",
+   "hook": "여수 오션뷰 · 41% 특가",
+   "image": "img/03.jpg",
+   "search": "히든베이 여수",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/iXdZdN5rvE"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "no": "02",
+   "title": "02. 고성 오션투유",
+   "name": "고성 오션투유",
+   "region": "강원 고성",
+   "hook": "삼포해변 앞 오션뷰 콘도 · 63% 특가",
+   "image": "img/02.jpg",
+   "search": "오션투유 속초 설악비치 삼포",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/i0yiWfceg8"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "no": "01",
+   "title": "01. 포항 라한호텔",
+   "name": "포항 라한호텔",
+   "region": "경북 포항",
+   "hook": "영일대 오션뷰 · 39% 특가",
+   "image": "img/01.jpg",
+   "search": "라한호텔 포항 영일대",
+   "links": [
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/i2b2ykV3Po"
+    }
+   ]
+  }
+ ]
+}

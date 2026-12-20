@@ -1,0 +1,35 @@
+# 피그몽 숙소 예약 링크 허브 (`piggmond-stay`)
+
+피그몽(`@sunipp07`)이 고른 숨은 숙소의 제휴 예약 링크를 한 화면에 모아 보여주는 정적 허브 페이지입니다.
+
+- 서비스 URL: https://byeongcheol2112-ops.github.io/piggmond-stay/
+- 특정 숙소: https://byeongcheol2112-ops.github.io/piggmond-stay/?id=28
+- 숙소 데이터: [`stays.json`](stays.json) — `stays[]` 항목의 `links[]`에 플랫폼(`nol` · `yeogi` · `coupang` · `myrealtrip`)과 제휴 URL을 넣으면 해당 버튼이 자동으로 표시됩니다.
+- 버튼 순서는 항상 **NOL → 여기어때 → 쿠팡트래블 → 마이리얼트립**이며, 링크가 없는 플랫폼은 표시하지 않습니다.
+
+## 새 숙소 추가 방법
+
+1. `img/NN.jpg` (720×720) 대표 사진을 넣습니다.
+2. `stays.json`의 `stays` 배열에 아래 형태로 항목을 추가합니다.
+
+```json
+{
+  "id": 29,
+  "no": "29",
+  "title": "29. 지역 숙소명",
+  "name": "숙소명",
+  "region": "시·도 지역",
+  "hook": "한 줄 핵심 매력",
+  "image": "img/29.jpg",
+  "search": "검색용 키워드 별칭",
+  "links": [
+    { "platform": "myrealtrip", "url": "https://myrealt.rip/..." }
+  ]
+}
+```
+
+3. 커밋 후 `main`에 push하면 GitHub Pages에 바로 반영됩니다.
+
+## 안내
+
+쿠팡 파트너스, 마이리얼트립, 여기어때, NOL mate 활동의 일환으로 일정 수수료를 제공받습니다.
