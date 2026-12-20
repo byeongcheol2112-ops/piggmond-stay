@@ -28,7 +28,8 @@
 }
 ```
 
-3. 커밋 후 `main`에 push하면 GitHub Pages에 바로 반영됩니다.
+3. 커밋 후 `main`과 `gh-pages` 브랜치에 함께 push하면 GitHub Pages에 바로 반영됩니다.
+   (GitHub Pages 게시 소스가 `gh-pages` 브랜치로 설정되어 있어 `gh-pages`도 `main`과 같은 내용으로 맞춰 둡니다: `git push origin main main:gh-pages`)
 
 ## 안내
 
