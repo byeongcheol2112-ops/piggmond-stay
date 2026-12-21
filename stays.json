@@ -13,6 +13,22 @@
  ],
  "stays": [
   {
+   "id": 29,
+   "no": "29",
+   "title": "29. 사천 제이하우스",
+   "name": "사천 제이하우스 풀빌라",
+   "region": "경남 사천",
+   "hook": "실안 바다 내려다보는 3층 풀빌라 · 개별 온수풀·2층 스파",
+   "image": "img/29.jpg",
+   "search": "제이하우스 풀빌라 사천 실안 송포",
+   "links": [
+    {
+     "platform": "nol",
+     "url": "https://nolmate.com/n/gQikz1"
+    }
+   ]
+  },
+  {
    "id": 28,
    "no": "28",
    "title": "28. 남해 여여담",
