@@ -13,6 +13,22 @@
  ],
  "stays": [
   {
+   "id": 30,
+   "no": "30",
+   "title": "30. 영광 한옥별장",
+   "name": "영광 한옥별장펜션",
+   "region": "전남 영광",
+   "hook": "백수해안도로 바다 앞 독채 한옥 · 노을 뷰 · 기준 5인",
+   "image": "img/30.jpg",
+   "search": "한옥별장펜션 영광 백수 해안로 829",
+   "links": [
+    {
+     "platform": "myrealtrip",
+     "url": "https://myrealt.rip/1JUxKef"
+    }
+   ]
+  },
+  {
    "id": 29,
    "no": "29",
    "title": "29. 사천 제이하우스",
