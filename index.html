@@ -184,17 +184,6 @@
   .rec-stage.is-paused .rec-progress i{opacity:.35;}
   .feat-pick{left:auto; right:12px; background:linear-gradient(135deg,#8449FF 0%,#5A24E6 100%);}
 
-  /* --- number chip index --- */
-  .num-index{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin:0 0 14px;}
-  .num-index a{
-    display:grid; place-items:center; height:40px; border-radius:12px; text-decoration:none;
-    background:#fff; border:1px solid var(--line);
-    font-size:13.5px; font-weight:800; color:var(--ink2); letter-spacing:.01em;
-    box-shadow:0 2px 8px rgba(40,28,80,.05);
-  }
-  .num-index a.new{background:#FFF1EA; border-color:#FFD3C2; color:#D2451E;}
-  .num-index a:active{background:#F1ECFF;}
-
   /* --- all stays compact 3-col grid --- */
   .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px;}
   .mini{
@@ -388,7 +377,6 @@
         <h2 id="allHead">전체 숙소</h2>
         <span id="countText"></span>
       </div>
-      <nav class="num-index" id="numIndex" aria-label="번호로 바로가기"></nav>
       <div id="grid" class="grid"></div>
     </section>
 
@@ -468,7 +456,6 @@
   var allSection = document.getElementById("allSection");
   var resultsSection = document.getElementById("results");
   var latestEl = document.getElementById("latest");
-  var numIndex = document.getElementById("numIndex");
   var grid = document.getElementById("grid");
   var resultList = document.getElementById("resultList");
   var resultCount = document.getElementById("resultCount");
@@ -722,13 +709,11 @@
     if(!recRaf && !recPaused()) recRaf = requestAnimationFrame(recTick);
   }
 
-  /* ---------- 전체 숙소: 번호 칩 + 3열 컴팩트 그리드 ---------- */
+  /* ---------- 전체 숙소: 3열 컴팩트 그리드 ---------- */
   function renderAll(){
-    var chips = "", cards = "";
+    var cards = "";
     for(var i=0;i<STAYS.length;i++){
       var st = STAYS[i], no = padNo(st);
-      chips += '<a href="?id=' + encodeURIComponent(st.id) + '"' + (i < 3 ? ' class="new"' : '') +
-        ' aria-label="NO.' + esc(no) + ' ' + esc(st.name) + ' 바로 열기">' + esc(no) + '</a>';
       cards +=
         '<a class="mini" href="?id=' + encodeURIComponent(st.id) + '">' +
           '<div class="mini-thumb">' +
@@ -741,7 +726,6 @@
           '</div>' +
         '</a>';
     }
-    numIndex.innerHTML = chips;
     grid.innerHTML = cards;
     countText.textContent = "총 " + STAYS.length + "곳";
   }
