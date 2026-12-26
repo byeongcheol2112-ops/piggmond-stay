@@ -42,28 +42,25 @@
   [hidden]{display:none !important;}
 
   /* ================= LIST / HUB VIEW ================= */
-  .top-hero{padding:22px 3px 4px;}
-  .hero-brand{
-    display:inline-flex; align-items:center; gap:7px; padding:4px 11px 4px 4px; border-radius:999px;
-    background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.95);
-    font-size:12px; font-weight:800; color:var(--ink2); letter-spacing:-.01em;
-    box-shadow:0 4px 14px rgba(48,32,90,.06);
+  .top-hero{display:flex; align-items:center; gap:10px; padding:12px 4px 2px;}
+  .hero-avatar{
+    flex:none; width:38px; height:38px; border-radius:50%; object-fit:cover; background:#fff;
+    border:2px solid rgba(255,255,255,.95); box-shadow:0 3px 10px rgba(48,32,90,.14);
   }
-  .hero-brand img{width:26px; height:26px; border-radius:50%; object-fit:cover;}
-  .top-hero h1{margin:12px 0 6px; font-size:22px; font-weight:800; letter-spacing:-.04em; line-height:1.28;}
-  .top-hero h1 b{font-weight:800; color:#E2552B;}
-  .top-hero p{margin:0; font-size:13px; color:var(--ink2); font-weight:600; letter-spacing:-.015em; line-height:1.5;}
+  .hero-text{min-width:0;}
+  .top-hero h1{margin:0; font-size:17px; font-weight:800; letter-spacing:-.035em; line-height:1.25;}
+  .top-hero p{margin:1px 0 0; font-size:11.5px; color:var(--ink2); font-weight:600; letter-spacing:-.03em; line-height:1.35;}
 
   /* --- sticky quick search dock --- */
   .search-dock{
-    position:sticky; top:0; z-index:40; margin:0 -16px; padding:10px 16px;
+    position:sticky; top:0; z-index:40; margin:0 -16px; padding:8px 16px 6px;
     background:rgba(251,247,243,.92);
     -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
     transition:box-shadow .15s ease;
   }
   .search-dock.stuck{box-shadow:0 10px 24px rgba(48,32,90,.12);}
   .search{
-    display:flex; align-items:center; gap:8px; height:56px; padding:0 6px 0 14px;
+    display:flex; align-items:center; gap:8px; height:54px; padding:0 6px 0 14px;
     background:#fff; border:2px solid #6D3BF5; border-radius:18px;
     box-shadow:0 8px 22px rgba(109,59,245,.16);
   }
@@ -86,10 +83,12 @@
   }
   .go:active{filter:brightness(.95);}
   .quick-row{
-    display:flex; flex-wrap:wrap; gap:6px; padding:8px 2px 2px;
+    display:flex; flex-wrap:nowrap; gap:6px; padding:6px 16px 4px; margin:0 -16px;
+    overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
   }
+  .quick-row::-webkit-scrollbar{display:none;}
   .quick-row button{
-    flex:none; height:34px; padding:0 12px; border-radius:999px; cursor:pointer;
+    flex:none; height:32px; padding:0 12px; border-radius:999px; cursor:pointer;
     background:rgba(255,255,255,.92); border:1px solid var(--line);
     font:inherit; font-size:12.5px; font-weight:800; color:var(--ink2); letter-spacing:-.01em;
     box-shadow:0 2px 8px rgba(48,32,90,.05); white-space:nowrap;
@@ -97,7 +96,7 @@
   .quick-row button.hot{background:#FFF1EA; border-color:#FFD3C2; color:#D2451E;}
   .quick-row button:active{background:#F1ECFF;}
 
-  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:16px 4px 10px;}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:12px 4px 8px;}
   .sec-head h2{margin:0; font-size:17.5px; font-weight:800; letter-spacing:-.03em;}
   .sec-head span{font-size:12px; color:var(--ink3); font-weight:700; white-space:nowrap;}
 
@@ -158,6 +157,33 @@
   .feat-direct a.coupang{background:#FFECE9; color:#C9231C;}
   .feat-direct a.myrealtrip{background:#E5F4FF; color:#0773C8;}
   .feat-direct a:active{filter:brightness(.95);}
+
+  /* --- 추천 숙소 (기존 숙소 4.5초 랜덤 로테이션) --- */
+  .sec-rec{display:block; padding:12px 4px 8px;}
+  .rec-head-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .rec-refresh{
+    flex:none; display:inline-flex; align-items:center; gap:3px; height:30px; padding:0 11px;
+    border-radius:999px; cursor:pointer; background:rgba(255,255,255,.92); border:1px solid var(--line);
+    font:inherit; font-size:11.5px; font-weight:800; color:var(--ink2); letter-spacing:-.01em;
+    box-shadow:0 2px 8px rgba(40,28,80,.05); white-space:nowrap;
+  }
+  .rec-refresh:active{background:#F1ECFF;}
+  .rec-sub{margin:2px 0 0; font-size:12px; color:var(--ink3); font-weight:700; letter-spacing:-.015em;}
+  .rec-stage{position:relative; border-radius:22px; margin-bottom:14px; transition:height .32s cubic-bezier(.4,0,.2,1);}
+  .rec-stage .feat{margin-bottom:0; transition:opacity .3s ease, transform .3s ease;}
+  .rec-stage .feat.is-leaving{position:absolute; left:0; right:0; top:0; opacity:0; transform:translateY(-8px); pointer-events:none; z-index:1;}
+  .rec-stage .feat.is-entering{position:absolute; left:0; right:0; top:0; opacity:0; transform:translateY(10px); pointer-events:none; z-index:1;}
+  .rec-stage .feat.is-active{position:absolute; left:0; right:0; top:0; opacity:1; transform:none; z-index:2;}
+  .rec-progress{
+    position:absolute; left:0; right:0; bottom:0; height:3px; z-index:3; pointer-events:none;
+    overflow:hidden; border-radius:0 0 22px 22px; background:rgba(109,59,245,.10);
+  }
+  .rec-progress i{
+    display:block; height:100%; width:100%; transform-origin:0 50%; transform:scaleX(0);
+    background:linear-gradient(90deg,#8449FF 0%,#FF5A2E 100%); transition:opacity .2s ease;
+  }
+  .rec-stage.is-paused .rec-progress i{opacity:.35;}
+  .feat-pick{left:auto; right:12px; background:linear-gradient(135deg,#8449FF 0%,#5A24E6 100%);}
 
   /* --- number chip index --- */
   .num-index{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin:0 0 14px;}
@@ -296,7 +322,8 @@
   .missing a{display:inline-block; margin-top:12px; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid var(--line); text-decoration:none; font-weight:800; font-size:13.5px; color:var(--ink);}
 
   @media (min-width:400px){
-    .top-hero h1{font-size:23px;}
+    .top-hero h1{font-size:17.5px;}
+    .top-hero p{font-size:12px;}
     .feat-title{font-size:19px;}
     .mini-name{font-size:12.5px;}
     .hit-title{font-size:15px;}
@@ -309,9 +336,11 @@
   <!-- ============ LIST / HUB VIEW ============ -->
   <main id="listView" hidden>
     <header class="top-hero">
-      <span class="hero-brand"><img src="profile.jpg" alt="" width="26" height="26">피그몽 숙소</span>
-      <h1>피그몽 숙소 모음<br><b>번호 검색 바로가기</b></h1>
-      <p>번호나 지역만 치면 최저가 비교 화면으로 바로 열려요.</p>
+      <img class="hero-avatar" src="profile.jpg" alt="" width="38" height="38">
+      <div class="hero-text">
+        <h1>피그몽 숙소 모음</h1>
+        <p>아래 검색창에 번호·지역명·숙소명만 쳐도 바로 나와요</p>
+      </div>
     </header>
 
     <div class="search-dock" id="searchDock">
@@ -337,10 +366,23 @@
 
     <section id="latestSection" aria-labelledby="latestHead">
       <div class="sec-head">
-        <h2 id="latestHead">🔥 최신 숙소 3</h2>
-        <span>새 숙소부터 바로 비교</span>
+        <h2 id="latestHead">✨ 오늘의 숙소</h2>
+        <span>오늘 피드에 올린 숙소</span>
       </div>
       <div id="latest"></div>
+    </section>
+
+    <section id="recSection" aria-labelledby="recHead">
+      <div class="sec-head sec-rec">
+        <div class="rec-head-top">
+          <h2 id="recHead">🎲 추천 숙소</h2>
+          <button type="button" id="recShuffle" class="rec-refresh" aria-label="다른 추천 숙소 보기">↻ 다른 곳</button>
+        </div>
+        <p class="rec-sub">기존 숙소가 4.5초마다 랜덤으로 바뀌어요</p>
+      </div>
+      <div id="rec" class="rec-stage" aria-live="off">
+        <div class="rec-progress" aria-hidden="true"><i id="recBar"></i></div>
+      </div>
     </section>
 
     <section id="allSection" aria-labelledby="allHead">
@@ -424,6 +466,7 @@
   var listView = document.getElementById("listView");
   var detailView = document.getElementById("detailView");
   var latestSection = document.getElementById("latestSection");
+  var recSection = document.getElementById("recSection");
   var allSection = document.getElementById("allSection");
   var resultsSection = document.getElementById("results");
   var latestEl = document.getElementById("latest");
@@ -530,37 +573,155 @@
   }
   var PIN_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 
-  /* ---------- 최신 3개 (가장 큰 id 3개를 자동으로) ---------- */
-  function renderLatest(){
-    var top = STAYS.slice(0, 3);
-    var html = "";
-    for(var i=0;i<top.length;i++){
-      var st = top[i];
-      var links = orderedLinks(st).filter(function(l){ return l.url && PLATFORMS[l.platform]; });
-      var direct = "";
-      for(var j=0;j<links.length;j++){
-        var l = links[j], pf = PLATFORMS[l.platform];
-        direct += '<a class="' + esc(l.platform) + '" href="' + esc(l.url) + '" target="_blank" rel="noopener sponsored" ' +
-          'aria-label="' + esc(pf.name + " 바로 예약 (새 창)") + '">' + esc(pf.direct || pf.short) + '</a>';
-      }
-      html +=
-        '<article class="feat">' +
-          '<a class="feat-media" href="?id=' + encodeURIComponent(st.id) + '" aria-label="NO.' + esc(padNo(st)) + ' ' + esc(st.title) + ' 최저가 비교">' +
-            '<img src="' + esc(st.image) + '" alt="' + esc(st.title) + '" width="720" height="450" loading="eager" decoding="async">' +
-            '<span class="feat-no">NO.' + esc(padNo(st)) + '</span>' +
-            (i === 0 ? '<span class="feat-new">NEW</span>' : '') +
-            '<span class="feat-region">' + PIN_SVG + '<span>' + esc(st.region || "") + '</span></span>' +
-          '</a>' +
-          '<div class="feat-body">' +
-            '<h3 class="feat-title">' + esc(st.title) + '</h3>' +
-            '<p class="feat-hook">' + esc(st.hook || "") + '</p>' +
-            '<div class="chips">' + chipsHtml(st) + '</div>' +
-            '<a class="feat-cta" href="?id=' + encodeURIComponent(st.id) + '">예약 최저가 비교 <span aria-hidden="true">→</span></a>' +
-            (direct ? '<div class="feat-direct"><span class="fd-label">바로 예약</span>' + direct + '</div>' : '') +
-          '</div>' +
-        '</article>';
+  /* ---------- 큰 대표 카드 1장 (오늘의 숙소 · 추천 숙소 공용) ---------- */
+  function featCardHtml(st, badge){
+    var links = orderedLinks(st).filter(function(l){ return l.url && PLATFORMS[l.platform]; });
+    var direct = "";
+    for(var j=0;j<links.length;j++){
+      var l = links[j], pf = PLATFORMS[l.platform];
+      direct += '<a class="' + esc(l.platform) + '" href="' + esc(l.url) + '" target="_blank" rel="noopener sponsored" ' +
+        'aria-label="' + esc(pf.name + " 바로 예약 (새 창)") + '">' + esc(pf.direct || pf.short) + '</a>';
     }
-    latestEl.innerHTML = html;
+    return '<article class="feat">' +
+      '<a class="feat-media" href="?id=' + encodeURIComponent(st.id) + '" aria-label="NO.' + esc(padNo(st)) + ' ' + esc(st.title) + ' 최저가 비교">' +
+        '<img src="' + esc(st.image) + '" alt="' + esc(st.title) + '" width="720" height="450" loading="eager" decoding="async">' +
+        '<span class="feat-no">NO.' + esc(padNo(st)) + '</span>' +
+        (badge || '') +
+        '<span class="feat-region">' + PIN_SVG + '<span>' + esc(st.region || "") + '</span></span>' +
+      '</a>' +
+      '<div class="feat-body">' +
+        '<h3 class="feat-title">' + esc(st.title) + '</h3>' +
+        '<p class="feat-hook">' + esc(st.hook || "") + '</p>' +
+        '<div class="chips">' + chipsHtml(st) + '</div>' +
+        '<a class="feat-cta" href="?id=' + encodeURIComponent(st.id) + '">예약 최저가 비교 <span aria-hidden="true">→</span></a>' +
+        (direct ? '<div class="feat-direct"><span class="fd-label">바로 예약</span>' + direct + '</div>' : '') +
+      '</div>' +
+    '</article>';
+  }
+
+  /* ---------- ✨ 오늘의 숙소: 가장 큰 id 숙소 딱 1곳 (새 숙소가 추가되면 자동 교체) ---------- */
+  function renderToday(){
+    latestEl.innerHTML = STAYS.length ? featCardHtml(STAYS[0], '<span class="feat-new">NEW</span>') : "";
+  }
+
+  /* ---------- 🎲 추천 숙소: 오늘의 숙소를 뺀 기존 숙소에서 4.5초마다 랜덤 ---------- */
+  var REC_MS = 4500;      /* 자동 전환 간격 */
+  var REC_FADE = 300;     /* 크로스페이드 길이(ms) */
+  var recStage = document.getElementById("rec");
+  var recBar = document.getElementById("recBar");
+  var recShuffle = document.getElementById("recShuffle");
+  var recPool = [], recCur = null, recPrev = null, recNext = null;
+  var recElapsed = 0, recBaseTs = 0, recRaf = 0, recPauseMap = {}, recSwapTimer = 0, recToken = 0;
+
+  function recPaused(){ for(var k in recPauseMap){ if(recPauseMap[k]) return true; } return false; }
+  function recPick(){
+    var cands = recPool.filter(function(s){ return String(s.id) !== recCur && String(s.id) !== recPrev; });
+    if(!cands.length) cands = recPool.filter(function(s){ return String(s.id) !== recCur; });
+    if(!cands.length) cands = recPool;
+    if(!cands.length) return null;
+    return cands[Math.floor(Math.random() * cands.length)];
+  }
+  function recQueue(){
+    recNext = recPick();
+    if(recNext){ var im = new Image(); im.src = recNext.image; }
+  }
+  function recSetPause(reason, on){
+    if(on) recPauseMap[reason] = true; else delete recPauseMap[reason];
+    var p = recPaused();
+    if(recStage) recStage.classList.toggle("is-paused", p);
+    if(p){
+      if(recRaf){ cancelAnimationFrame(recRaf); recRaf = 0; }
+      recBaseTs = 0;
+    } else if(!recRaf && recCur){
+      recBaseTs = 0;
+      recRaf = requestAnimationFrame(recTick);
+    }
+  }
+  function recTick(ts){
+    recRaf = 0;
+    if(!recCur || recPaused()) return;
+    if(!recBaseTs) recBaseTs = ts - recElapsed;
+    recElapsed = ts - recBaseTs;
+    var p = recElapsed / REC_MS;
+    if(p >= 1){ recAdvance(); return; }
+    if(recBar) recBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    recRaf = requestAnimationFrame(recTick);
+  }
+  function recRender(st, animate){
+    var holder = document.createElement("div");
+    holder.innerHTML = featCardHtml(st, '<span class="feat-new feat-pick">추천</span>');
+    var el = holder.firstChild;
+    var olds = Array.prototype.slice.call(recStage.querySelectorAll(".feat"));
+    var myToken = ++recToken;
+    if(recSwapTimer){ clearTimeout(recSwapTimer); recSwapTimer = 0; }
+    if(!olds.length || !animate){
+      for(var i=0;i<olds.length;i++) olds[i].parentNode.removeChild(olds[i]);
+      el.classList.remove("is-leaving", "is-entering", "is-active");
+      recStage.insertBefore(el, recStage.firstChild);
+      recStage.style.height = "";
+      return;
+    }
+    var h0 = recStage.offsetHeight;
+    recStage.style.height = h0 + "px";
+    for(var i=0;i<olds.length;i++){
+      olds[i].classList.remove("is-entering", "is-active");
+      olds[i].classList.add("is-leaving");
+    }
+    el.classList.add("is-entering");
+    recStage.insertBefore(el, recStage.firstChild);
+    var h1 = el.offsetHeight;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        if(myToken !== recToken) return;
+        recStage.style.height = h1 + "px";
+        el.classList.remove("is-entering");
+        el.classList.add("is-active");
+      });
+    });
+    recSwapTimer = setTimeout(function(){
+      recSwapTimer = 0;
+      if(myToken !== recToken) return;
+      var gone = recStage.querySelectorAll(".feat.is-leaving");
+      for(var g=0;g<gone.length;g++) gone[g].parentNode.removeChild(gone[g]);
+      el.classList.remove("is-active");
+      recStage.style.height = "";
+    }, REC_FADE + 70);
+  }
+  function recAdvance(){
+    if(!recPool.length) return;
+    var next = recNext && String(recNext.id) !== recCur ? recNext : recPick();
+    if(!next) return;
+    recPrev = recCur;
+    recCur = String(next.id);
+    recRender(next, true);
+    recElapsed = 0; recBaseTs = 0;
+    if(recBar) recBar.style.transform = "scaleX(0)";
+    recQueue();
+    if(!recRaf && !recPaused()) recRaf = requestAnimationFrame(recTick);
+  }
+  function bindRecEvents(){
+    recStage.addEventListener("pointerenter", function(e){ if(e.pointerType !== "touch") recSetPause("hover", true); });
+    recStage.addEventListener("pointerleave", function(e){ if(e.pointerType !== "touch") recSetPause("hover", false); });
+    recStage.addEventListener("touchstart", function(){ recSetPause("touch", true); }, {passive:true});
+    recStage.addEventListener("touchend", function(){ recSetPause("touch", false); }, {passive:true});
+    recStage.addEventListener("touchcancel", function(){ recSetPause("touch", false); }, {passive:true});
+    recStage.addEventListener("focusin", function(){ recSetPause("focus", true); });
+    recStage.addEventListener("focusout", function(){ recSetPause("focus", false); });
+    document.addEventListener("visibilitychange", function(){ recSetPause("hidden", document.hidden); });
+    recShuffle.addEventListener("click", function(){ recAdvance(); });
+  }
+  function initRec(){
+    var todayId = STAYS.length ? String(STAYS[0].id) : "";
+    recPool = STAYS.filter(function(s){ return String(s.id) !== todayId && s.image; });
+    if(!recPool.length){ recSection.hidden = true; return; }
+    recCur = null; recPrev = null; recNext = null; recElapsed = 0; recBaseTs = 0;
+    var first = recPick();
+    recCur = String(first.id);
+    recRender(first, false);
+    recQueue();
+    bindRecEvents();
+    recSetPause("hidden", document.hidden);
+    if(!recRaf && !recPaused()) recRaf = requestAnimationFrame(recTick);
   }
 
   /* ---------- 전체 숙소: 번호 칩 + 3열 컴팩트 그리드 ---------- */
@@ -628,12 +789,16 @@
     if(!on){
       resultsSection.hidden = true;
       latestSection.hidden = false;
+      recSection.hidden = false;
       allSection.hidden = false;
       loadErr.hidden = true;
+      recSetPause("filtered", false);
       return;
     }
     latestSection.hidden = true;
+    recSection.hidden = true;
     allSection.hidden = true;
+    recSetPause("filtered", true);
     resultsSection.hidden = false;
     renderResults(filterStays(key), key);
     if(window.scrollY > 0) window.scrollTo(0, 0);
@@ -670,8 +835,9 @@
   function renderHub(data){
     document.title = LIST_TITLE;
     STAYS = (data.stays || []).slice().sort(function(a,b){ return Number(b.id) - Number(a.id); });
-    renderLatest();
+    renderToday();
     renderAll();
+    initRec();
     bindHubEvents();
     listView.hidden = false;
     window.scrollTo(0, 0);
@@ -735,6 +901,7 @@
     .catch(function(err){
       listView.hidden = false;
       latestSection.hidden = true;
+      recSection.hidden = true;
       allSection.hidden = true;
       loadErr.hidden = false;
       loadErr.innerHTML = "숙소 정보를 불러오지 못했어요.<span>잠시 후 새로고침해 주세요 (" + esc(err.message) + ")</span>";
