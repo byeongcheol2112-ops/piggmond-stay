@@ -271,7 +271,7 @@
   }
   .region svg{width:14px; height:14px;}
 
-  /* --- detail hero video (22~33 숙소 소개 릴스: 2.5초 하이라이트 → 사진 페이드 → 다시 보기) --- */
+  /* --- detail hero video (22~33 숙소 소개 릴스: 4.2초 하이라이트 → 사진 페이드 → 다시 보기) --- */
   .hero.has-video{width:100%; aspect-ratio:4/5; max-height:410px; background:#ECE9F4; isolation:isolate;}
   .hero.has-video img{position:relative; z-index:0;}
   .hero-video{
@@ -291,7 +291,7 @@
   }
   .hero.has-video .region{z-index:3; bottom:14px; left:14px; text-shadow:0 1px 6px rgba(0,0,0,.55);}
 
-  /* 하단 우측 알약: 건너뛰기(2.5초 인트로) · ▶ 영상 다시 보기(사진 상태) */
+  /* 하단 우측 알약: 건너뛰기(4.2초 인트로) · ▶ 영상 다시 보기(사진 상태) */
   .hero-pill{
     position:absolute; right:12px; bottom:13px; z-index:4;
     display:inline-flex; align-items:center; justify-content:center; gap:5px;
@@ -888,9 +888,9 @@
   }
 
   /* ---------- 상세 히어로 영상 (video 필드가 있는 숙소만 · 목록 화면에는 video 태그 없음) ----------
-     · 진입: introStart(하이라이트)부터 2.5초 음소거 재생 → 0.7초 페이드로 원본 사진 위로 → 일시정지
+     · 진입: introStart(하이라이트)부터 4.2초 음소거 재생 → 0.7초 페이드로 원본 사진 위로 → 일시정지
      · 사진 상태: '▶ 영상 다시 보기' → 0초부터 소리 켜고 전체 나레이션 재생 → 끝나면 다시 사진으로 */
-  var INTRO_MS = 2500;   /* 하이라이트 스쳐가기 길이 */
+  var INTRO_MS = 4200;   /* 하이라이트 스쳐가기 길이 */
   var FADE_MS = 700;     /* 영상 ↔ 사진 크로스페이드 길이 */
 
   function setupHeroVideo(stay){
