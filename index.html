@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>피그몽 | 숙소 예약 링크</title>
-<meta name="description" content="피그몽이 고른 숨은 숙소의 예약 링크 모음 — 쿠팡트래블·마이리얼트립·여기어때·NOL 최저가를 한 화면에서 비교하세요.">
+<title>피그몽 숙소 모음 · 번호 검색 바로가기</title>
+<meta name="description" content="피그몽이 고른 숨은 숙소 33곳. 번호나 지역을 검색하면 NOL·쿠팡트래블·마이리얼트립 최저가 비교로 바로 연결돼요.">
 <meta name="theme-color" content="#FBF7F4">
-<meta property="og:title" content="피그몽 | 숙소 예약 링크">
-<meta property="og:description" content="숨은 숙소·로컬 코스만 모아요. 예약은 플랫폼별 최저가로 한 번에 확인하세요.">
+<meta property="og:title" content="피그몽 숙소 모음 · 번호 검색 바로가기">
+<meta property="og:description" content="번호(33)나 지역(제천·군산·남해)만 치면 최저가 비교로 바로 열려요.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -18,6 +18,7 @@
     --ink:#1E1B2E; --ink2:#55506B; --ink3:#8D88A3;
     --card:#fff; --line:#ECE8F3;
     --nol:#6D3BF5; --yeogi:#FF3478; --coupang:#E52528; --myrealtrip:#0E8CF2;
+    --hot1:#FF8B5E; --hot2:#F0552F;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0; padding:0; background:#EEF0F7;}
@@ -40,71 +41,192 @@
   }
   [hidden]{display:none !important;}
 
-  /* ---------- list view ---------- */
-  .profile{padding:34px 4px 18px; text-align:center;}
-  .avatar{
-    width:88px; height:88px; border-radius:28px; object-fit:cover; margin:0 auto;
-    border:3px solid #fff; box-shadow:0 12px 26px rgba(60,30,80,.18);
+  /* ================= LIST / HUB VIEW ================= */
+  .top-hero{padding:22px 3px 4px;}
+  .hero-brand{
+    display:inline-flex; align-items:center; gap:7px; padding:4px 11px 4px 4px; border-radius:999px;
+    background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.95);
+    font-size:12px; font-weight:800; color:var(--ink2); letter-spacing:-.01em;
+    box-shadow:0 4px 14px rgba(48,32,90,.06);
   }
-  .profile h1{margin:14px 0 5px; font-size:19px; font-weight:800; letter-spacing:-.03em;}
-  .profile p{margin:0; font-size:13px; color:var(--ink2); font-weight:500; letter-spacing:-.01em;}
+  .hero-brand img{width:26px; height:26px; border-radius:50%; object-fit:cover;}
+  .top-hero h1{margin:12px 0 6px; font-size:22px; font-weight:800; letter-spacing:-.04em; line-height:1.28;}
+  .top-hero h1 b{font-weight:800; color:#E2552B;}
+  .top-hero p{margin:0; font-size:13px; color:var(--ink2); font-weight:600; letter-spacing:-.015em; line-height:1.5;}
 
-  .search{
-    display:flex; align-items:center; gap:8px; height:54px; padding:0 8px 0 14px;
-    background:#fff; border:1.5px solid #EDE8F4; border-radius:18px;
-    box-shadow:0 6px 18px rgba(48,32,90,.06);
-    transition:border-color .15s ease, box-shadow .15s ease;
+  /* --- sticky quick search dock --- */
+  .search-dock{
+    position:sticky; top:0; z-index:40; margin:0 -16px; padding:10px 16px;
+    background:rgba(251,247,243,.92);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    transition:box-shadow .15s ease;
   }
-  .search:focus-within{border-color:#F3B79E; box-shadow:0 6px 20px rgba(240,120,70,.15);}
-  .search svg{flex:none; width:19px; height:19px; color:#A6A1BB;}
+  .search-dock.stuck{box-shadow:0 10px 24px rgba(48,32,90,.12);}
+  .search{
+    display:flex; align-items:center; gap:8px; height:56px; padding:0 6px 0 14px;
+    background:#fff; border:2px solid #6D3BF5; border-radius:18px;
+    box-shadow:0 8px 22px rgba(109,59,245,.16);
+  }
+  .search > svg{flex:none; width:20px; height:20px; color:#6D3BF5;}
   .search input{
     flex:1; min-width:0; height:100%; border:0; outline:0; background:transparent;
-    font:inherit; font-size:15px; font-weight:600; color:var(--ink); letter-spacing:-.01em;
+    font:inherit; font-size:16px; font-weight:700; color:var(--ink); letter-spacing:-.01em;
   }
-  .search input::placeholder{color:#A9A5BC; font-size:13px; font-weight:500; letter-spacing:-.02em;}
+  .search input::placeholder{color:#A5A0BA; font-size:13.5px; font-weight:500; letter-spacing:-.02em;}
   .search input::-webkit-search-cancel-button{display:none;}
   .clear{
-    flex:none; width:34px; height:34px; border:0; border-radius:50%; background:#F1EEF7;
-    color:#7E7994; font-size:16px; line-height:1; cursor:pointer; display:grid; place-items:center;
+    flex:none; width:32px; height:32px; border:0; border-radius:50%; background:#F1EEF7;
+    color:#7E7994; font-size:15px; line-height:1; cursor:pointer; display:grid; place-items:center;
   }
+  .go{
+    flex:none; height:42px; padding:0 14px; border:0; border-radius:13px; cursor:pointer;
+    background:linear-gradient(135deg,#8449FF 0%,#5A24E6 100%); color:#fff;
+    font:inherit; font-size:14px; font-weight:800; letter-spacing:-.01em;
+    box-shadow:0 6px 14px rgba(90,36,230,.28);
+  }
+  .go:active{filter:brightness(.95);}
+  .quick-row{
+    display:flex; flex-wrap:wrap; gap:6px; padding:8px 2px 2px;
+  }
+  .quick-row button{
+    flex:none; height:34px; padding:0 12px; border-radius:999px; cursor:pointer;
+    background:rgba(255,255,255,.92); border:1px solid var(--line);
+    font:inherit; font-size:12.5px; font-weight:800; color:var(--ink2); letter-spacing:-.01em;
+    box-shadow:0 2px 8px rgba(48,32,90,.05); white-space:nowrap;
+  }
+  .quick-row button.hot{background:#FFF1EA; border-color:#FFD3C2; color:#D2451E;}
+  .quick-row button:active{background:#F1ECFF;}
 
-  .row-head{display:flex; align-items:baseline; justify-content:space-between; padding:20px 4px 10px;}
-  .row-head h2{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em;}
-  .row-head span{font-size:12.5px; color:var(--ink3); font-weight:700;}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:16px 4px 10px;}
+  .sec-head h2{margin:0; font-size:17.5px; font-weight:800; letter-spacing:-.03em;}
+  .sec-head span{font-size:12px; color:var(--ink3); font-weight:700; white-space:nowrap;}
 
-  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
-  .card{
-    display:flex; flex-direction:column; text-decoration:none; overflow:hidden;
-    background:var(--card); border-radius:18px;
-    box-shadow:0 4px 14px rgba(40,28,80,.07);
-    transition:transform .12s ease;
+  /* --- latest 3 featured cards --- */
+  .feat{
+    background:#fff; border-radius:22px; overflow:hidden;
+    box-shadow:0 10px 26px rgba(40,28,80,.10); margin-bottom:14px;
   }
-  .card:active{transform:scale(.98);}
-  .thumb{position:relative; aspect-ratio:1/1; background:#ECE9F4; overflow:hidden;}
-  .thumb img{width:100%; height:100%; object-fit:cover;}
-  .no-pill{
-    position:absolute; left:8px; top:8px; padding:3px 8px; border-radius:999px;
-    background:rgba(20,16,36,.58); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
-    color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.03em;
+  .feat-media{position:relative; display:block; aspect-ratio:16/10; background:#ECE9F4; overflow:hidden;}
+  .feat-media img{width:100%; height:100%; object-fit:cover;}
+  .feat-media::after{
+    content:""; position:absolute; left:0; right:0; top:0; bottom:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(14,10,28,.22) 0%, rgba(14,10,28,0) 28%, rgba(14,10,28,0) 58%, rgba(14,10,28,.64) 100%);
   }
-  .multi-pill{
-    position:absolute; right:8px; top:8px; padding:3px 8px; border-radius:999px;
-    background:rgba(255,255,255,.94); color:#3A3450; font-size:10.5px; font-weight:800;
-    box-shadow:0 2px 8px rgba(30,20,60,.15);
+  .feat-no{
+    position:absolute; left:12px; top:12px; z-index:1; padding:5px 11px; border-radius:999px;
+    background:#fff; color:#1E1B2E; font-size:13px; font-weight:800; letter-spacing:.02em;
+    box-shadow:0 4px 12px rgba(20,12,40,.22);
   }
-  .card-body{padding:10px 10px 12px; display:flex; flex-direction:column; gap:6px;}
-  .card-title{margin:0; font-size:13.5px; font-weight:700; line-height:1.32; letter-spacing:-.025em;}
+  .feat-new{
+    position:absolute; left:96px; top:12px; z-index:1; padding:5px 9px; border-radius:999px;
+    background:#FF5A2E; color:#fff; font-size:11px; font-weight:800; letter-spacing:.04em;
+    box-shadow:0 4px 12px rgba(20,12,40,.18);
+  }
+  .feat-region{
+    position:absolute; left:14px; bottom:12px; z-index:1; display:flex; align-items:center; gap:4px;
+    color:#fff; font-size:13.5px; font-weight:800; letter-spacing:-.01em; text-shadow:0 1px 6px rgba(0,0,0,.4);
+  }
+  .feat-region svg{width:14px; height:14px; flex:none;}
+  .feat-body{padding:14px 15px 15px;}
+  .feat-title{margin:0 0 6px; font-size:18.5px; font-weight:800; letter-spacing:-.035em; line-height:1.3;}
+  .feat-hook{margin:0 0 10px; font-size:13.5px; font-weight:600; color:#4C4766; line-height:1.5; letter-spacing:-.015em;}
+
   .chips{display:flex; flex-wrap:wrap; gap:4px;}
-  .chip{font-size:10.5px; font-weight:800; padding:2.5px 6px; border-radius:6px; line-height:1.25; letter-spacing:-.01em;}
+  .chip{font-size:10.5px; font-weight:800; padding:3px 7px; border-radius:6px; line-height:1.25; letter-spacing:-.01em;}
   .chip.nol{background:#EFE8FF; color:#5626D6;}
   .chip.yeogi{background:#FFE8F1; color:#D3226A;}
   .chip.coupang{background:#FFECE9; color:#C9231C;}
   .chip.myrealtrip{background:#E5F4FF; color:#0773C8;}
 
+  .feat-cta{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    height:50px; margin-top:11px; border-radius:14px;
+    background:linear-gradient(135deg, var(--hot1) 0%, var(--hot2) 100%);
+    color:#fff; text-decoration:none; font-size:15.5px; font-weight:800; letter-spacing:-.02em;
+    box-shadow:0 10px 20px rgba(240,85,47,.28);
+  }
+  .feat-cta:active{transform:translateY(1px); filter:brightness(.96);}
+  .feat-direct{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:9px;}
+  .fd-label{font-size:11px; font-weight:800; color:var(--ink3); letter-spacing:-.01em; margin-right:1px;}
+  .feat-direct a{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:36px; padding:0 11px; border-radius:10px;
+    font-size:12.5px; font-weight:800; letter-spacing:-.01em; text-decoration:none; white-space:nowrap;
+  }
+  .feat-direct a.nol{background:#EFE8FF; color:#5626D6;}
+  .feat-direct a.yeogi{background:#FFE8F1; color:#C91F63;}
+  .feat-direct a.coupang{background:#FFECE9; color:#C9231C;}
+  .feat-direct a.myrealtrip{background:#E5F4FF; color:#0773C8;}
+  .feat-direct a:active{filter:brightness(.95);}
+
+  /* --- number chip index --- */
+  .num-index{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin:0 0 14px;}
+  .num-index a{
+    display:grid; place-items:center; height:40px; border-radius:12px; text-decoration:none;
+    background:#fff; border:1px solid var(--line);
+    font-size:13.5px; font-weight:800; color:var(--ink2); letter-spacing:.01em;
+    box-shadow:0 2px 8px rgba(40,28,80,.05);
+  }
+  .num-index a.new{background:#FFF1EA; border-color:#FFD3C2; color:#D2451E;}
+  .num-index a:active{background:#F1ECFF;}
+
+  /* --- all stays compact 3-col grid --- */
+  .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px;}
+  .mini{
+    display:flex; flex-direction:column; text-decoration:none; overflow:hidden;
+    background:var(--card); border-radius:14px;
+    box-shadow:0 3px 10px rgba(40,28,80,.07);
+  }
+  .mini:active{transform:scale(.98);}
+  .mini-thumb{position:relative; aspect-ratio:1/1; background:#ECE9F4; overflow:hidden;}
+  .mini-thumb img{width:100%; height:100%; object-fit:cover;}
+  .mini-no{
+    position:absolute; left:5px; top:5px; padding:2px 6px; border-radius:999px;
+    background:rgba(20,16,36,.64); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+    color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+  }
+  .mini-body{padding:7px 7px 9px;}
+  .mini-region{margin:0 0 2px; font-size:10.5px; font-weight:800; color:#E2552B; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .mini-name{
+    margin:0; font-size:12px; font-weight:700; line-height:1.32; letter-spacing:-.025em;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+
+  /* --- search result hits --- */
+  .hit{
+    display:flex; align-items:center; gap:11px; margin-bottom:9px; padding:9px;
+    background:#fff; border-radius:16px; text-decoration:none;
+    box-shadow:0 4px 14px rgba(40,28,80,.07);
+  }
+  .hit:active{transform:scale(.99);}
+  .hit.exact{border:2px solid #6D3BF5; padding:7px; box-shadow:0 8px 22px rgba(109,59,245,.18);}
+  .hit-thumb{position:relative; flex:none; width:84px; height:84px; border-radius:12px; overflow:hidden; background:#ECE9F4;}
+  .hit-thumb img{width:100%; height:100%; object-fit:cover;}
+  .hit-thumb .no-pill{
+    position:absolute; left:5px; top:5px; padding:2px 6px; border-radius:999px;
+    background:rgba(20,16,36,.64); color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+  }
+  .hit-body{flex:1; min-width:0;}
+  .hit-region{margin:0; font-size:11px; font-weight:800; color:#E2552B; letter-spacing:-.01em;}
+  .hit-title{margin:1px 0 3px; font-size:14.5px; font-weight:800; letter-spacing:-.03em; line-height:1.3;}
+  .hit-hook{
+    margin:0 0 5px; font-size:11.5px; font-weight:600; color:var(--ink2); line-height:1.42; letter-spacing:-.01em;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .hit-go{
+    flex:none; display:inline-flex; align-items:center; gap:2px; padding:9px 10px; border-radius:11px;
+    background:#1E1B2E; color:#fff; font-size:12px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  }
+  .hit.exact .hit-go{background:linear-gradient(135deg,#8449FF 0%,#5A24E6 100%);}
+
   .empty{margin:34px 8px 10px; text-align:center; font-size:13.5px; color:var(--ink2); line-height:1.7; font-weight:600;}
   .empty span{display:block; margin-top:4px; font-size:12px; color:var(--ink3); font-weight:500;}
 
-  /* ---------- detail view ---------- */
+  /* while filtering: hide hero & browse sections */
+  main.filtering .top-hero,
+  main.filtering .quick-row{display:none !important;}
+
+  /* ================= DETAIL VIEW ================= */
   .detail-top{display:flex; align-items:center; justify-content:space-between; padding:16px 2px 12px;}
   .back{
     display:inline-flex; align-items:center; gap:5px; padding:8px 13px 8px 10px; border-radius:999px;
@@ -174,38 +296,72 @@
   .missing a{display:inline-block; margin-top:12px; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid var(--line); text-decoration:none; font-weight:800; font-size:13.5px; color:var(--ink);}
 
   @media (min-width:400px){
-    .card-title{font-size:14px;}
-    .profile h1{font-size:20px;}
+    .top-hero h1{font-size:23px;}
+    .feat-title{font-size:19px;}
+    .mini-name{font-size:12.5px;}
+    .hit-title{font-size:15px;}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- ============ LIST VIEW ============ -->
+  <!-- ============ LIST / HUB VIEW ============ -->
   <main id="listView" hidden>
-    <header class="profile">
-      <img class="avatar" src="profile.jpg" alt="피그몽 프로필" width="88" height="88">
-      <h1 id="pName">피그몽 | 국내여행 · 숨은 숙소</h1>
-      <p id="pTagline">남들 다 아는 곳 말고, 숨은 숙소·로컬 코스만 모아요</p>
+    <header class="top-hero">
+      <span class="hero-brand"><img src="profile.jpg" alt="" width="26" height="26">피그몽 숙소</span>
+      <h1>피그몽 숙소 모음<br><b>번호 검색 바로가기</b></h1>
+      <p>번호나 지역만 치면 최저가 비교 화면으로 바로 열려요.</p>
     </header>
 
-    <div class="search" role="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
-      </svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
-             placeholder="지역·숙소명 검색 (예: 보령, 이천, 남해)" aria-label="숙소 검색">
-      <button id="qClear" class="clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    <div class="search-dock" id="searchDock">
+      <form class="search" id="searchForm" role="search" action="./" method="get" autocomplete="off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
+        </svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="go"
+               placeholder="번호·지역·숙소명 (예: 33, 제천, 군산)" aria-label="숙소 번호 또는 지역 검색">
+        <button id="qClear" class="clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        <button id="qGo" class="go" type="submit">찾기</button>
+      </form>
+    </div>
+    <div class="quick-row" id="quickRow" aria-label="빠른 검색">
+      <button type="button" class="hot" data-q="33">33번 제천</button>
+      <button type="button" class="hot" data-q="32">32번 군산</button>
+      <button type="button" class="hot" data-q="31">31번 고성</button>
+      <button type="button" data-q="남해">남해</button>
+      <button type="button" data-q="동해">동해</button>
+      <button type="button" data-q="삼척">삼척</button>
+      <button type="button" data-q="보령">보령</button>
     </div>
 
-    <div class="row-head">
-      <h2>추천 숙소 모음 🏨</h2>
-      <span id="countText"></span>
-    </div>
+    <section id="latestSection" aria-labelledby="latestHead">
+      <div class="sec-head">
+        <h2 id="latestHead">🔥 최신 숙소 3</h2>
+        <span>새 숙소부터 바로 비교</span>
+      </div>
+      <div id="latest"></div>
+    </section>
 
-    <section id="grid" class="grid" aria-live="polite"></section>
-    <p id="empty" class="empty" hidden>검색 결과가 없어요.<span>다른 지역명이나 숙소명으로 찾아보세요</span></p>
+    <section id="allSection" aria-labelledby="allHead">
+      <div class="sec-head">
+        <h2 id="allHead">전체 숙소</h2>
+        <span id="countText"></span>
+      </div>
+      <nav class="num-index" id="numIndex" aria-label="번호로 바로가기"></nav>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="results" aria-labelledby="resultHead" hidden>
+      <div class="sec-head">
+        <h2 id="resultHead">검색 결과</h2>
+        <span id="resultCount"></span>
+      </div>
+      <div id="resultList" aria-live="polite"></div>
+      <p id="empty" class="empty" hidden>검색 결과가 없어요.<span>번호(예: 33)나 지역명(제천·군산·남해)으로 찾아보세요</span></p>
+    </section>
+
+    <p id="loadErr" class="empty" hidden></p>
 
     <footer class="disc"><p id="discList"></p></footer>
   </main>
@@ -256,21 +412,35 @@
 
   /* 플랫폼 정의 — 버튼은 항상 이 순서: NOL → 여기어때 → 쿠팡트래블 → 마이리얼트립 */
   var PLATFORMS = {
-    nol:        { name:"NOL(야놀자)",  short:"NOL",       label:"NOL(야놀자) 예약하기",    mark:"N" },
-    yeogi:      { name:"여기어때",      short:"여기어때",  label:"여기어때 예약하기",       mark:"여" },
-    coupang:    { name:"쿠팡트래블",    short:"쿠팡",      label:"쿠팡트래블 최저가 보기",  mark:"쿠" },
-    myrealtrip: { name:"마이리얼트립",  short:"리얼트립",  label:"마이리얼트립 예약하기",   mark:"리" }
+    nol:        { name:"NOL(야놀자)",  short:"NOL",       label:"NOL(야놀자) 예약하기",    mark:"N",  direct:"NOL" },
+    yeogi:      { name:"여기어때",      short:"여기어때",  label:"여기어때 예약하기",       mark:"여", direct:"여기어때" },
+    coupang:    { name:"쿠팡트래블",    short:"쿠팡",      label:"쿠팡트래블 최저가 보기",  mark:"쿠", direct:"쿠팡트래블" },
+    myrealtrip: { name:"마이리얼트립",  short:"리얼트립",  label:"마이리얼트립 예약하기",   mark:"리", direct:"마이리얼트립" }
   };
   var ORDER = ["nol","yeogi","coupang","myrealtrip"];
   var DEFAULT_DISCLOSURE = "쿠팡 파트너스, 마이리얼트립, 여기어때, NOL mate 활동의 일환으로 일정 수수료를 제공받습니다.";
+  var LIST_TITLE = "피그몽 숙소 모음 · 번호 검색 바로가기";
 
   var listView = document.getElementById("listView");
   var detailView = document.getElementById("detailView");
+  var latestSection = document.getElementById("latestSection");
+  var allSection = document.getElementById("allSection");
+  var resultsSection = document.getElementById("results");
+  var latestEl = document.getElementById("latest");
+  var numIndex = document.getElementById("numIndex");
   var grid = document.getElementById("grid");
+  var resultList = document.getElementById("resultList");
+  var resultCount = document.getElementById("resultCount");
   var emptyEl = document.getElementById("empty");
+  var loadErr = document.getElementById("loadErr");
   var countText = document.getElementById("countText");
   var q = document.getElementById("q");
   var qClear = document.getElementById("qClear");
+  var qForm = document.getElementById("searchForm");
+  var quickRow = document.getElementById("quickRow");
+  var searchDock = document.getElementById("searchDock");
+
+  var STAYS = [];
 
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -310,52 +480,199 @@
     var n = parseInt(raw, 10);
     return isNaN(n) ? "" : String(n);
   }
-
-  function renderList(data){
-    document.title = "피그몽 | 숙소 예약 링크";
-    var stays = data.stays || [];
-
-    function applyFilter(){
-      var key = q.value.trim();
-      var shown = [];
-      for(var i=0;i<stays.length;i++){
-        var s = stays[i];
-        var hay = tokens([s.title, s.name, s.region, s.hook, s.search].join(" "));
-        if(matches(hay, key)) shown.push(s);
-      }
-      var html = "";
-      for(var j=0;j<shown.length;j++){
-        var st = shown[j];
-        var links = orderedLinks(st);
-        var chips = "";
-        for(var k=0;k<links.length;k++){
-          var pf = PLATFORMS[links[k].platform];
-          if(pf) chips += '<span class="chip ' + esc(links[k].platform) + '">' + esc(pf.short) + '</span>';
-        }
-        var multi = links.length > 1 ? '<span class="multi-pill">' + links.length + '곳 비교</span>' : "";
-        html +=
-          '<a class="card" href="?id=' + encodeURIComponent(st.id) + '">' +
-            '<div class="thumb">' +
-              '<img src="' + esc(st.image) + '" alt="' + esc(st.title) + '" loading="lazy" decoding="async" width="720" height="720">' +
-              '<span class="no-pill">NO.' + esc(st.no) + '</span>' + multi +
-            '</div>' +
-            '<div class="card-body">' +
-              '<p class="card-title">' + esc(st.title) + '</p>' +
-              '<div class="chips">' + chips + '</div>' +
-            '</div>' +
-          '</a>';
-      }
-      grid.innerHTML = html;
-      grid.hidden = shown.length === 0;
-      emptyEl.hidden = shown.length !== 0;
-      countText.textContent = (key ? "검색 " : "총 ") + shown.length + "곳";
-      qClear.hidden = !q.value;
+  function padNo(stay){
+    return stay.no || ("0" + stay.id).slice(-2);
+  }
+  /* 표시용 짧은 이름: 숙소명 앞에 지역 도시명이 중복되면 떼어 낸다 (예: "제천 디투어스 캠프클럽" → "디투어스 캠프클럽") */
+  function shortName(stay){
+    var name = String(stay.name || stay.title || "").replace(/^\d+\.\s*/, "");
+    var parts = String(stay.region || "").split(/\s+/).filter(Boolean);
+    var city = parts.length ? parts[parts.length - 1] : "";
+    if(city && name.indexOf(city) === 0){
+      var cut = name.slice(city.length).replace(/^[\s]+/, "");
+      if(cut && cut !== "오션뷰") return cut;
     }
+    return name;
+  }
+  /* 숫자만 입력(예: "33", "3", "#33", "33번")하면 번호로만 찾는다 */
+  function digitQuery(raw){
+    var s = String(raw || "").trim().replace(/^(no\.?|#|번호)\s*/i, "").replace(/\s*번$/, "").replace(/^#/, "");
+    return /^\d{1,3}$/.test(s) ? s : null;
+  }
+  function numHits(dq){
+    var out = [];
+    for(var i=0;i<STAYS.length;i++){
+      var st = STAYS[i];
+      var id2 = String(st.id), pad = padNo(st);
+      if(pad.indexOf(dq) === 0 || id2.indexOf(dq) === 0) out.push(st);
+    }
+    return out;
+  }
+  function filterStays(key){
+    var dq = digitQuery(key);
+    if(dq !== null) return numHits(dq);
+    var qn = key.replace(/(\d+)\s*번/g, "$1").replace(/[#№]/g, "");
+    var out = [];
+    for(var i=0;i<STAYS.length;i++){
+      var s = STAYS[i];
+      var hay = tokens([s.title, s.name, s.region, s.hook, s.search, String(s.id), padNo(s)].join(" "));
+      if(matches(hay, qn)) out.push(s);
+    }
+    return out;
+  }
+  function chipsHtml(stay){
+    var links = orderedLinks(stay), html = "";
+    for(var i=0;i<links.length;i++){
+      var pf = PLATFORMS[links[i].platform];
+      if(pf) html += '<span class="chip ' + esc(links[i].platform) + '">' + esc(pf.short) + '</span>';
+    }
+    return html;
+  }
+  var PIN_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 
+  /* ---------- 최신 3개 (가장 큰 id 3개를 자동으로) ---------- */
+  function renderLatest(){
+    var top = STAYS.slice(0, 3);
+    var html = "";
+    for(var i=0;i<top.length;i++){
+      var st = top[i];
+      var links = orderedLinks(st).filter(function(l){ return l.url && PLATFORMS[l.platform]; });
+      var direct = "";
+      for(var j=0;j<links.length;j++){
+        var l = links[j], pf = PLATFORMS[l.platform];
+        direct += '<a class="' + esc(l.platform) + '" href="' + esc(l.url) + '" target="_blank" rel="noopener sponsored" ' +
+          'aria-label="' + esc(pf.name + " 바로 예약 (새 창)") + '">' + esc(pf.direct || pf.short) + '</a>';
+      }
+      html +=
+        '<article class="feat">' +
+          '<a class="feat-media" href="?id=' + encodeURIComponent(st.id) + '" aria-label="NO.' + esc(padNo(st)) + ' ' + esc(st.title) + ' 최저가 비교">' +
+            '<img src="' + esc(st.image) + '" alt="' + esc(st.title) + '" width="720" height="450" loading="eager" decoding="async">' +
+            '<span class="feat-no">NO.' + esc(padNo(st)) + '</span>' +
+            (i === 0 ? '<span class="feat-new">NEW</span>' : '') +
+            '<span class="feat-region">' + PIN_SVG + '<span>' + esc(st.region || "") + '</span></span>' +
+          '</a>' +
+          '<div class="feat-body">' +
+            '<h3 class="feat-title">' + esc(st.title) + '</h3>' +
+            '<p class="feat-hook">' + esc(st.hook || "") + '</p>' +
+            '<div class="chips">' + chipsHtml(st) + '</div>' +
+            '<a class="feat-cta" href="?id=' + encodeURIComponent(st.id) + '">예약 최저가 비교 <span aria-hidden="true">→</span></a>' +
+            (direct ? '<div class="feat-direct"><span class="fd-label">바로 예약</span>' + direct + '</div>' : '') +
+          '</div>' +
+        '</article>';
+    }
+    latestEl.innerHTML = html;
+  }
+
+  /* ---------- 전체 숙소: 번호 칩 + 3열 컴팩트 그리드 ---------- */
+  function renderAll(){
+    var chips = "", cards = "";
+    for(var i=0;i<STAYS.length;i++){
+      var st = STAYS[i], no = padNo(st);
+      chips += '<a href="?id=' + encodeURIComponent(st.id) + '"' + (i < 3 ? ' class="new"' : '') +
+        ' aria-label="NO.' + esc(no) + ' ' + esc(st.name) + ' 바로 열기">' + esc(no) + '</a>';
+      cards +=
+        '<a class="mini" href="?id=' + encodeURIComponent(st.id) + '">' +
+          '<div class="mini-thumb">' +
+            '<img src="' + esc(st.image) + '" alt="" loading="lazy" decoding="async" width="360" height="360">' +
+            '<span class="mini-no">' + esc(no) + '</span>' +
+          '</div>' +
+          '<div class="mini-body">' +
+            '<p class="mini-region">' + esc(st.region || "") + '</p>' +
+            '<p class="mini-name">' + esc(shortName(st)) + '</p>' +
+          '</div>' +
+        '</a>';
+    }
+    numIndex.innerHTML = chips;
+    grid.innerHTML = cards;
+    countText.textContent = "총 " + STAYS.length + "곳";
+  }
+
+  /* ---------- 검색 결과 ---------- */
+  function renderResults(list, key){
+    var dq = digitQuery(key);
+    var html = "";
+    for(var i=0;i<list.length;i++){
+      var st = list[i];
+      var exact = dq !== null && String(st.id) === String(parseInt(dq, 10));
+      html +=
+        '<a class="hit' + (exact ? ' exact' : '') + '" href="?id=' + encodeURIComponent(st.id) + '">' +
+          '<div class="hit-thumb">' +
+            '<img src="' + esc(st.image) + '" alt="" loading="lazy" decoding="async" width="168" height="168">' +
+            '<span class="no-pill">NO.' + esc(padNo(st)) + '</span>' +
+          '</div>' +
+          '<div class="hit-body">' +
+            '<p class="hit-region">' + esc(st.region || "") + '</p>' +
+            '<p class="hit-title">' + esc(st.title) + '</p>' +
+            '<p class="hit-hook">' + esc(st.hook || "") + '</p>' +
+            '<div class="chips">' + chipsHtml(st) + '</div>' +
+          '</div>' +
+          '<span class="hit-go">' + (exact ? "열기" : "보기") + ' <span aria-hidden="true">→</span></span>' +
+        '</a>';
+    }
+    resultList.innerHTML = html;
+    resultList.hidden = list.length === 0;
+    emptyEl.hidden = list.length !== 0;
+    if(dq !== null && list.length === 1){
+      resultCount.textContent = padNo(list[0]) + "번 숙소";
+    } else {
+      resultCount.textContent = list.length + "곳";
+    }
+  }
+
+  function applyFilter(){
+    if(!STAYS.length) return;
+    var key = q.value.trim();
+    var on = key.length > 0;
+    listView.classList.toggle("filtering", on);
+    qClear.hidden = !q.value;
+    if(!on){
+      resultsSection.hidden = true;
+      latestSection.hidden = false;
+      allSection.hidden = false;
+      loadErr.hidden = true;
+      return;
+    }
+    latestSection.hidden = true;
+    allSection.hidden = true;
+    resultsSection.hidden = false;
+    renderResults(filterStays(key), key);
+    if(window.scrollY > 0) window.scrollTo(0, 0);
+  }
+  function go(){
+    var key = q.value.trim();
+    if(!key){ q.focus(); return; }
+    var list = filterStays(key);
+    if(!list.length) return;
+    var dq = digitQuery(key), pick = list[0];
+    if(dq !== null){
+      for(var i=0;i<list.length;i++){
+        if(String(list[i].id) === String(parseInt(dq, 10))){ pick = list[i]; break; }
+      }
+    }
+    location.href = "?id=" + encodeURIComponent(pick.id);
+  }
+  function bindHubEvents(){
     q.addEventListener("input", applyFilter);
     qClear.addEventListener("click", function(){ q.value = ""; applyFilter(); q.focus(); });
-    applyFilter();
+    qForm.addEventListener("submit", function(e){ e.preventDefault(); go(); });
+    quickRow.addEventListener("click", function(e){
+      var btn = e.target && e.target.closest ? e.target.closest("button[data-q]") : null;
+      if(!btn) return;
+      q.value = btn.getAttribute("data-q") || "";
+      applyFilter();
+      if(window.scrollY > 0) window.scrollTo(0, 0);
+    });
+    window.addEventListener("scroll", function(){
+      searchDock.classList.toggle("stuck", window.scrollY > 6);
+    }, {passive:true});
+  }
 
+  function renderHub(data){
+    document.title = LIST_TITLE;
+    STAYS = (data.stays || []).slice().sort(function(a,b){ return Number(b.id) - Number(a.id); });
+    renderLatest();
+    renderAll();
+    bindHubEvents();
     listView.hidden = false;
     window.scrollTo(0, 0);
   }
@@ -403,13 +720,9 @@
       var disc = data.disclosure || DEFAULT_DISCLOSURE;
       document.getElementById("discList").textContent = "※ " + disc;
       document.getElementById("discDetail").textContent = "※ " + disc;
-      if(data.profile){
-        if(data.profile.name) document.getElementById("pName").textContent = data.profile.name;
-        if(data.profile.tagline) document.getElementById("pTagline").textContent = data.profile.tagline;
-      }
       var id = queryId();
       if(id === null){
-        renderList(data);
+        renderHub(data);
         return;
       }
       var stay = null;
@@ -421,10 +734,10 @@
     })
     .catch(function(err){
       listView.hidden = false;
-      countText.textContent = "";
-      grid.innerHTML = "";
-      emptyEl.hidden = false;
-      emptyEl.innerHTML = "숙소 정보를 불러오지 못했어요.<span>잠시 후 새로고침해 주세요 (" + esc(err.message) + ")</span>";
+      latestSection.hidden = true;
+      allSection.hidden = true;
+      loadErr.hidden = false;
+      loadErr.innerHTML = "숙소 정보를 불러오지 못했어요.<span>잠시 후 새로고침해 주세요 (" + esc(err.message) + ")</span>";
     });
 })();
 </script>
