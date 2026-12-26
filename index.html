@@ -271,6 +271,40 @@
   }
   .region svg{width:14px; height:14px;}
 
+  /* --- detail hero video (22~33 숙소 소개 릴스) --- */
+  .hero.has-video{width:100%; aspect-ratio:4/5; max-height:410px; background:#0E0A1C;}
+  .hero-video{
+    position:absolute; inset:0; width:100%; height:100%; display:block;
+    object-fit:cover; object-position:50% 40%; background:#0E0A1C; cursor:pointer;
+  }
+  .hero.has-video::after{
+    height:30%;
+    background:linear-gradient(180deg, rgba(16,12,30,0) 0%, rgba(16,12,30,.5) 100%);
+  }
+  .hero.has-video .no-badge{
+    top:12px; left:12px; background:rgba(20,16,36,.62); color:#fff;
+    border:1px solid rgba(255,255,255,.2);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  }
+  .hero.has-video .region{bottom:14px; left:14px; text-shadow:0 1px 6px rgba(0,0,0,.55);}
+  .sound-btn{
+    position:absolute; right:12px; bottom:12px; z-index:2;
+    display:inline-flex; align-items:center; gap:4px; height:38px; padding:0 14px;
+    border-radius:999px; border:1px solid rgba(255,255,255,.36);
+    background:rgba(20,16,36,.64); color:#fff;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    font:inherit; font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1; white-space:nowrap;
+    cursor:pointer; box-shadow:0 6px 16px rgba(10,6,24,.32);
+    animation:soundPulse 2.2s ease-in-out infinite;
+  }
+  .sound-btn:active{transform:scale(.96);}
+  .sound-btn.on{background:rgba(109,59,245,.9); border-color:rgba(255,255,255,.52); animation:none;}
+  @keyframes soundPulse{
+    0%,100%{box-shadow:0 6px 16px rgba(10,6,24,.32), 0 0 0 0 rgba(255,255,255,0);}
+    50%{box-shadow:0 6px 16px rgba(10,6,24,.32), 0 0 0 5px rgba(255,255,255,.24);}
+  }
+  @media (prefers-reduced-motion: reduce){ .sound-btn{animation:none;} }
+
   .d-title{margin:18px 4px 6px; font-size:23px; font-weight:800; letter-spacing:-.035em; line-height:1.25;}
   .d-hook{margin:0 4px; font-size:15px; font-weight:600; color:#4C4766; line-height:1.5; letter-spacing:-.015em;}
 
@@ -405,13 +439,14 @@
     </div>
 
     <article id="stayArticle">
-      <div class="hero">
+      <div class="hero" id="dHero">
         <img id="dImg" src="" alt="">
         <span id="dNo" class="no-badge"></span>
         <span id="dRegion" class="region">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
           <span id="dRegionText"></span>
         </span>
+        <button id="dSound" class="sound-btn" type="button" aria-pressed="false" aria-label="소리 켜기" hidden>🔊 소리 켜기</button>
       </div>
 
       <h1 id="dTitle" class="d-title"></h1>
@@ -825,10 +860,83 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- 상세 히어로 영상 (video 필드가 있는 숙소만 · 목록 화면에는 video 태그 없음) ---------- */
+  function setupHeroVideo(stay){
+    var hero = document.getElementById("dHero");
+    var img = document.getElementById("dImg");
+    var btn = document.getElementById("dSound");
+    var old = hero.querySelector(".hero-video");
+    if(old) old.parentNode.removeChild(old);
+    hero.classList.remove("has-video");
+    img.hidden = false;
+    btn.hidden = true;
+    btn.classList.remove("on");
+    btn.textContent = "🔊 소리 켜기";
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", "소리 켜기");
+    if(!stay.video) return;
+
+    var v = document.createElement("video");
+    v.className = "hero-video";
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    v.preload = "metadata";
+    v.poster = stay.image;
+    v.setAttribute("aria-label", stay.title + " 소개 영상");
+    v.src = stay.video;
+    hero.insertBefore(v, hero.firstChild);
+    hero.classList.add("has-video");
+    img.hidden = true;
+    btn.hidden = false;
+
+    var firstUnmute = true;
+    function syncBtn(){
+      var muted = v.muted;
+      btn.textContent = muted ? "🔊 소리 켜기" : "🔇 음소거";
+      btn.setAttribute("aria-label", muted ? "소리 켜기" : "음소거");
+      btn.setAttribute("aria-pressed", muted ? "false" : "true");
+      btn.classList.toggle("on", !muted);
+    }
+    function tryPlay(){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+    function unmuteFromStart(){
+      v.muted = false;
+      if(firstUnmute){
+        try{ v.currentTime = 0; }catch(e){}
+        firstUnmute = false;
+      }
+      tryPlay();
+      syncBtn();
+    }
+    function toggleSound(){
+      if(v.muted) unmuteFromStart();
+      else { v.muted = true; syncBtn(); }
+    }
+    btn.addEventListener("click", function(e){ e.stopPropagation(); toggleSound(); });
+    v.addEventListener("click", function(){
+      if(v.muted) unmuteFromStart();
+      else if(v.paused) tryPlay();
+      else v.pause();
+    });
+    v.addEventListener("volumechange", syncBtn);
+    v.addEventListener("error", function(){
+      hero.classList.remove("has-video");
+      img.hidden = false;
+      btn.hidden = true;
+      if(v.parentNode) v.parentNode.removeChild(v);
+    });
+    tryPlay();
+  }
+
   function renderDetail(stay, data){
     document.title = stay.title + " | 피그몽 숙소";
     document.getElementById("dImg").src = stay.image;
     document.getElementById("dImg").alt = stay.title;
+    setupHeroVideo(stay);
     document.getElementById("dNo").textContent = "NO." + stay.no;
     document.getElementById("dRegionText").textContent = stay.region || "";
     document.getElementById("dTitle").textContent = stay.title;
