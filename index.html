@@ -271,39 +271,61 @@
   }
   .region svg{width:14px; height:14px;}
 
-  /* --- detail hero video (22~33 숙소 소개 릴스) --- */
-  .hero.has-video{width:100%; aspect-ratio:4/5; max-height:410px; background:#0E0A1C;}
+  /* --- detail hero video (22~33 숙소 소개 릴스: 2.5초 하이라이트 → 사진 페이드 → 다시 보기) --- */
+  .hero.has-video{width:100%; aspect-ratio:4/5; max-height:410px; background:#ECE9F4; isolation:isolate;}
+  .hero.has-video img{position:relative; z-index:0;}
   .hero-video{
-    position:absolute; inset:0; width:100%; height:100%; display:block;
-    object-fit:cover; object-position:50% 40%; background:#0E0A1C; cursor:pointer;
+    position:absolute; inset:0; width:100%; height:100%; display:block; z-index:1;
+    object-fit:cover; object-position:50% 40%; background:transparent; cursor:pointer;
+    opacity:1; transition:opacity .7s ease;
   }
+  .hero-video.is-faded{opacity:0; pointer-events:none;}
   .hero.has-video::after{
-    height:30%;
-    background:linear-gradient(180deg, rgba(16,12,30,0) 0%, rgba(16,12,30,.5) 100%);
+    z-index:2; height:36%;
+    background:linear-gradient(180deg, rgba(16,12,30,0) 0%, rgba(16,12,30,.58) 100%);
   }
   .hero.has-video .no-badge{
-    top:12px; left:12px; background:rgba(20,16,36,.62); color:#fff;
+    top:12px; left:12px; z-index:3; background:rgba(20,16,36,.62); color:#fff;
     border:1px solid rgba(255,255,255,.2);
     -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
   }
-  .hero.has-video .region{bottom:14px; left:14px; text-shadow:0 1px 6px rgba(0,0,0,.55);}
+  .hero.has-video .region{z-index:3; bottom:14px; left:14px; text-shadow:0 1px 6px rgba(0,0,0,.55);}
+
+  /* 하단 우측 알약: 건너뛰기(2.5초 인트로) · ▶ 영상 다시 보기(사진 상태) */
+  .hero-pill{
+    position:absolute; right:12px; bottom:13px; z-index:4;
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    border-radius:999px; cursor:pointer; white-space:nowrap; line-height:1;
+    font:inherit; letter-spacing:-.01em;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .hero-pill:active{transform:scale(.96);}
+  .skip-btn{
+    height:30px; padding:0 12px; font-size:11.5px; font-weight:700; color:rgba(255,255,255,.94);
+    background:rgba(20,16,36,.46); border:1px solid rgba(255,255,255,.26);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+    box-shadow:0 3px 10px rgba(10,6,24,.22);
+  }
+  .replay-btn{
+    height:34px; padding:0 13px 0 12px; font-size:12.5px; font-weight:800; color:#231E36;
+    background:rgba(255,255,255,.94); border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 5px 14px rgba(20,12,40,.26);
+  }
+  .replay-btn svg{width:9px; height:11px; flex:none; display:block;}
+  .replay-btn:active{background:#fff;}
+
+  /* 전체 나레이션 다시 보기 컨트롤 (소리 켜짐) */
+  .hero-ctrls{position:absolute; right:12px; bottom:12px; z-index:4; display:flex; align-items:center; gap:6px;}
   .sound-btn{
-    position:absolute; right:12px; bottom:12px; z-index:2;
-    display:inline-flex; align-items:center; gap:4px; height:38px; padding:0 14px;
+    display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 12px;
     border-radius:999px; border:1px solid rgba(255,255,255,.36);
     background:rgba(20,16,36,.64); color:#fff;
     -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-    font:inherit; font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1; white-space:nowrap;
+    font:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; line-height:1; white-space:nowrap;
     cursor:pointer; box-shadow:0 6px 16px rgba(10,6,24,.32);
-    animation:soundPulse 2.2s ease-in-out infinite;
   }
   .sound-btn:active{transform:scale(.96);}
-  .sound-btn.on{background:rgba(109,59,245,.9); border-color:rgba(255,255,255,.52); animation:none;}
-  @keyframes soundPulse{
-    0%,100%{box-shadow:0 6px 16px rgba(10,6,24,.32), 0 0 0 0 rgba(255,255,255,0);}
-    50%{box-shadow:0 6px 16px rgba(10,6,24,.32), 0 0 0 5px rgba(255,255,255,.24);}
-  }
-  @media (prefers-reduced-motion: reduce){ .sound-btn{animation:none;} }
+  .sound-btn.on{background:rgba(109,59,245,.9); border-color:rgba(255,255,255,.52);}
 
   .d-title{margin:18px 4px 6px; font-size:23px; font-weight:800; letter-spacing:-.035em; line-height:1.25;}
   .d-hook{margin:0 4px; font-size:15px; font-weight:600; color:#4C4766; line-height:1.5; letter-spacing:-.015em;}
@@ -446,7 +468,12 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
           <span id="dRegionText"></span>
         </span>
-        <button id="dSound" class="sound-btn" type="button" aria-pressed="false" aria-label="소리 켜기" hidden>🔊 소리 켜기</button>
+        <button id="dSkip" class="hero-pill skip-btn" type="button" aria-label="영상 건너뛰고 사진으로 보기" hidden>건너뛰기</button>
+        <button id="dReplay" class="hero-pill replay-btn" type="button" aria-label="숙소 소개 영상 다시 보기" hidden><svg viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M1 1.1v9.8L9.4 6z"/></svg>영상 다시 보기</button>
+        <div id="dCtrls" class="hero-ctrls" hidden>
+          <button id="dSound" class="sound-btn" type="button" aria-pressed="true" aria-label="음소거">🔇 음소거</button>
+          <button id="dClose" class="sound-btn close-btn" type="button" aria-label="사진으로 돌아가기">✕ 사진으로</button>
+        </div>
       </div>
 
       <h1 id="dTitle" class="d-title"></h1>
@@ -860,28 +887,37 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------- 상세 히어로 영상 (video 필드가 있는 숙소만 · 목록 화면에는 video 태그 없음) ---------- */
+  /* ---------- 상세 히어로 영상 (video 필드가 있는 숙소만 · 목록 화면에는 video 태그 없음) ----------
+     · 진입: introStart(하이라이트)부터 2.5초 음소거 재생 → 0.7초 페이드로 원본 사진 위로 → 일시정지
+     · 사진 상태: '▶ 영상 다시 보기' → 0초부터 소리 켜고 전체 나레이션 재생 → 끝나면 다시 사진으로 */
+  var INTRO_MS = 2500;   /* 하이라이트 스쳐가기 길이 */
+  var FADE_MS = 700;     /* 영상 ↔ 사진 크로스페이드 길이 */
+
   function setupHeroVideo(stay){
     var hero = document.getElementById("dHero");
     var img = document.getElementById("dImg");
-    var btn = document.getElementById("dSound");
+    var skipBtn = document.getElementById("dSkip");
+    var replayBtn = document.getElementById("dReplay");
+    var ctrls = document.getElementById("dCtrls");
+    var soundBtn = document.getElementById("dSound");
+    var closeBtn = document.getElementById("dClose");
     var old = hero.querySelector(".hero-video");
     if(old) old.parentNode.removeChild(old);
-    hero.classList.remove("has-video");
+    hero.classList.remove("has-video", "is-intro", "is-photo", "is-replay");
     img.hidden = false;
-    btn.hidden = true;
-    btn.classList.remove("on");
-    btn.textContent = "🔊 소리 켜기";
-    btn.setAttribute("aria-pressed", "false");
-    btn.setAttribute("aria-label", "소리 켜기");
+    skipBtn.hidden = true;
+    replayBtn.hidden = true;
+    ctrls.hidden = true;
     if(!stay.video) return;
+
+    var introStart = Number(stay.introStart);
+    if(!(introStart > 0.3)) introStart = 0;
 
     var v = document.createElement("video");
     v.className = "hero-video";
     v.muted = true;
     v.defaultMuted = true;
     v.setAttribute("muted", "");
-    v.loop = true;
     v.playsInline = true;
     v.setAttribute("playsinline", "");
     v.setAttribute("webkit-playsinline", "");
@@ -891,45 +927,138 @@
     v.src = stay.video;
     hero.insertBefore(v, hero.firstChild);
     hero.classList.add("has-video");
-    img.hidden = true;
-    btn.hidden = false;
 
-    var firstUnmute = true;
-    function syncBtn(){
+    var state = "intro";       /* intro → fading → photo · replay → fading → photo */
+    var broken = false;
+    var clockOn = false;
+    var introTimer = 0, safetyTimer = 0, fadeTimer = 0;
+
+    function syncSound(){
       var muted = v.muted;
-      btn.textContent = muted ? "🔊 소리 켜기" : "🔇 음소거";
-      btn.setAttribute("aria-label", muted ? "소리 켜기" : "음소거");
-      btn.setAttribute("aria-pressed", muted ? "false" : "true");
-      btn.classList.toggle("on", !muted);
+      soundBtn.textContent = muted ? "🔊 소리 켜기" : "🔇 음소거";
+      soundBtn.setAttribute("aria-label", muted ? "소리 켜기" : "음소거");
+      soundBtn.setAttribute("aria-pressed", muted ? "false" : "true");
+      soundBtn.classList.toggle("on", !muted);
     }
-    function tryPlay(){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
-    function unmuteFromStart(){
-      v.muted = false;
-      if(firstUnmute){
-        try{ v.currentTime = 0; }catch(e){}
-        firstUnmute = false;
+    function showState(s){
+      state = s;
+      hero.classList.toggle("is-intro", s === "intro");
+      hero.classList.toggle("is-replay", s === "replay");
+      hero.classList.toggle("is-photo", s === "photo");
+      skipBtn.hidden = s !== "intro";
+      replayBtn.hidden = s !== "photo" || broken;
+      ctrls.hidden = s !== "replay";
+    }
+    function clearTimers(){
+      clearTimeout(introTimer); introTimer = 0;
+      clearTimeout(safetyTimer); safetyTimer = 0;
+      clearTimeout(fadeTimer); fadeTimer = 0;
+    }
+    /* 영상 레이어를 0.7초 페이드로 걷어내고 원본 사진으로 (페이드 시작 시점에 일시정지 — 다음 컷이 비치지 않고 데이터도 끊김) */
+    function fadeToPhoto(){
+      if(state === "fading" || state === "photo") return;
+      clearTimers();
+      try{ v.pause(); }catch(e){}
+      state = "fading";
+      skipBtn.hidden = true; ctrls.hidden = true; replayBtn.hidden = true;
+      v.classList.add("is-faded");
+      fadeTimer = setTimeout(function(){
+        fadeTimer = 0;
+        if(state !== "fading") return;
+        try{ v.pause(); }catch(e){}
+        showState("photo");
+      }, FADE_MS + 40);
+    }
+    function playIntro(){
+      var p;
+      try{ p = v.play(); }catch(e){ fadeToPhoto(); return; }
+      if(p && p.catch) p.catch(function(){ if(state === "intro") fadeToPhoto(); });
+    }
+    function startClock(){
+      if(clockOn || state !== "intro") return;
+      clockOn = true;
+      clearTimeout(safetyTimer); safetyTimer = 0;
+      introTimer = setTimeout(function(){
+        introTimer = 0;
+        if(state === "intro") fadeToPhoto();
+      }, INTRO_MS);
+    }
+    function onMeta(){
+      if(introStart > 0){
+        try{ v.currentTime = introStart; }catch(e){}
       }
-      tryPlay();
-      syncBtn();
+      playIntro();
     }
-    function toggleSound(){
-      if(v.muted) unmuteFromStart();
-      else { v.muted = true; syncBtn(); }
+    /* ▶ 영상 다시 보기: 0초부터 소리 켜고 전체 나레이션 재생 */
+    function startReplay(){
+      if(broken) return;
+      clearTimers();
+      clockOn = true;
+      showState("replay");
+      try{ v.currentTime = 0; }catch(e){}
+      v.muted = false;
+      syncSound();
+      v.classList.remove("is-faded");
+      var p;
+      try{ p = v.play(); }catch(e){ fadeToPhoto(); return; }
+      if(p && p.catch) p.catch(function(){ if(state === "replay") fadeToPhoto(); });
     }
-    btn.addEventListener("click", function(e){ e.stopPropagation(); toggleSound(); });
+
+    soundBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(state !== "replay") return;
+      v.muted = !v.muted;
+      if(!v.muted && v.paused){
+        try{ var pp = v.play(); if(pp && pp.catch) pp.catch(function(){}); }catch(e){}
+      }
+      syncSound();
+    });
+    closeBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(state === "replay") fadeToPhoto();
+    });
+    replayBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      startReplay();
+    });
+    skipBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(state === "intro") fadeToPhoto();
+    });
     v.addEventListener("click", function(){
-      if(v.muted) unmuteFromStart();
-      else if(v.paused) tryPlay();
-      else v.pause();
+      if(state === "intro"){ fadeToPhoto(); return; }
+      if(state === "replay"){
+        try{ if(v.paused){ var pp = v.play(); if(pp && pp.catch) pp.catch(function(){}); } else v.pause(); }catch(e){}
+      }
     });
-    v.addEventListener("volumechange", syncBtn);
+    v.addEventListener("playing", function(){
+      if(state === "intro" && !clockOn){
+        if(introStart > 0 && Math.abs(v.currentTime - introStart) > 0.6) return;
+        startClock();
+      }
+    });
+    v.addEventListener("timeupdate", function(){
+      if(state === "intro" && !clockOn && !v.paused && v.currentTime > 0) startClock();
+    });
+    v.addEventListener("ended", function(){
+      if(state === "replay") fadeToPhoto();
+    });
+    v.addEventListener("volumechange", syncSound);
     v.addEventListener("error", function(){
-      hero.classList.remove("has-video");
-      img.hidden = false;
-      btn.hidden = true;
-      if(v.parentNode) v.parentNode.removeChild(v);
+      broken = true;
+      if(state === "intro" || state === "replay") fadeToPhoto();
+      else replayBtn.hidden = true;
     });
-    tryPlay();
+
+    showState("intro");
+    syncSound();
+    /* 자동재생이 막히거나 영상이 끝내 시작되지 않으면 원본 사진으로 넘어간다 */
+    safetyTimer = setTimeout(function(){
+      safetyTimer = 0;
+      if(state === "intro" && !clockOn) fadeToPhoto();
+    }, 6000);
+    if(v.readyState >= 1) onMeta();
+    else v.addEventListener("loadedmetadata", onMeta, {once:true});
   }
 
   function renderDetail(stay, data){

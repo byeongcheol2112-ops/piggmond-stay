@@ -21,6 +21,7 @@
    "hook": "청풍호 전 객실 전망 · 카라반·독채 · 겨울 제트스파(01·02·04·06호) · 개별 바비큐",
    "image": "img/33.jpg",
    "video": "assets/reels/33.mp4",
+   "introStart": 15.2,
    "search": "디투어스 캠프클럽 제천 청풍면 청풍명월로 246",
    "links": [
     {
@@ -38,6 +39,7 @@
    "hook": "장자도 전 객실 오션뷰 · 복층·안마의자 · 402호 실내 온수 수영장",
    "image": "img/32.jpg",
    "video": "assets/reels/32.mp4",
+   "introStart": 17.4,
    "search": "윤슬로풀앤스파 펜션 군산 장자도2길 59",
    "links": [
     {
@@ -55,6 +57,7 @@
    "hook": "전 객실 오션뷰 · 공현진 옵바위 일출 7:40 · 온돌·침대 객실",
    "image": "img/31.jpg",
    "video": "assets/reels/31.mp4",
+   "introStart": 15.8,
    "search": "옵바위호텔 고성 공현진해변길 111",
    "links": [
     {
@@ -72,6 +75,7 @@
    "hook": "백수해안도로 바다 앞 독채 한옥 · 노을 뷰 · 기준 5인",
    "image": "img/30.jpg",
    "video": "assets/reels/30.mp4",
+   "introStart": 1.5,
    "search": "한옥별장펜션 영광 백수 해안로 829",
    "links": [
     {
@@ -93,6 +97,7 @@
    "hook": "실안 바다 내려다보는 3층 풀빌라 · 개별 온수풀·2층 스파",
    "image": "img/29.jpg",
    "video": "assets/reels/29.mp4",
+   "introStart": 4.8,
    "search": "제이하우스 풀빌라 사천 실안 송포",
    "links": [
     {
@@ -114,6 +119,7 @@
    "hook": "주귀섬 위 통창 오션뷰 · 테라스 노천탕",
    "image": "img/28.jpg",
    "video": "assets/reels/28.mp4",
+   "introStart": 4.8,
    "search": "여여담 주귀섬 문항 설천 남해",
    "links": [
     {
@@ -135,6 +141,7 @@
    "hook": "설봉공원 산책로 앞 · 조용한 숨은 숙소",
    "image": "img/27.jpg",
    "video": "assets/reels/27.mp4",
+   "introStart": 7.05,
    "search": "아늑에어 아늑 설봉공원 설봉호수 이천",
    "links": [
     {
@@ -160,6 +167,7 @@
    "hook": "대천해수욕장 바로 앞 파노라마 오션뷰",
    "image": "img/26.jpg",
    "video": "assets/reels/26.mp4",
+   "introStart": 4.0,
    "search": "하운드 하운드호텔 대천 대천해수욕장 보령",
    "links": [
     {
