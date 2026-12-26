@@ -158,7 +158,7 @@
   .feat-direct a.myrealtrip{background:#E5F4FF; color:#0773C8;}
   .feat-direct a:active{filter:brightness(.95);}
 
-  /* --- 추천 숙소 (기존 숙소 4.5초 랜덤 로테이션) --- */
+  /* --- 추천 숙소 (기존 숙소 7.5초 랜덤 로테이션) --- */
   .sec-rec{display:block; padding:12px 4px 8px;}
   .rec-head-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
   .rec-refresh{
@@ -168,7 +168,6 @@
     box-shadow:0 2px 8px rgba(40,28,80,.05); white-space:nowrap;
   }
   .rec-refresh:active{background:#F1ECFF;}
-  .rec-sub{margin:2px 0 0; font-size:12px; color:var(--ink3); font-weight:700; letter-spacing:-.015em;}
   .rec-stage{position:relative; border-radius:22px; margin-bottom:14px; transition:height .32s cubic-bezier(.4,0,.2,1);}
   .rec-stage .feat{margin-bottom:0; transition:opacity .3s ease, transform .3s ease;}
   .rec-stage .feat.is-leaving{position:absolute; left:0; right:0; top:0; opacity:0; transform:translateY(-8px); pointer-events:none; z-index:1;}
@@ -378,7 +377,6 @@
           <h2 id="recHead">🎲 추천 숙소</h2>
           <button type="button" id="recShuffle" class="rec-refresh" aria-label="다른 추천 숙소 보기">↻ 다른 곳</button>
         </div>
-        <p class="rec-sub">기존 숙소가 4.5초마다 랜덤으로 바뀌어요</p>
       </div>
       <div id="rec" class="rec-stage" aria-live="off">
         <div class="rec-progress" aria-hidden="true"><i id="recBar"></i></div>
@@ -604,8 +602,8 @@
     latestEl.innerHTML = STAYS.length ? featCardHtml(STAYS[0], '<span class="feat-new">NEW</span>') : "";
   }
 
-  /* ---------- 🎲 추천 숙소: 오늘의 숙소를 뺀 기존 숙소에서 4.5초마다 랜덤 ---------- */
-  var REC_MS = 4500;      /* 자동 전환 간격 */
+  /* ---------- 🎲 추천 숙소: 오늘의 숙소를 뺀 기존 숙소에서 7.5초마다 랜덤 ---------- */
+  var REC_MS = 7500;      /* 자동 전환 간격 */
   var REC_FADE = 300;     /* 크로스페이드 길이(ms) */
   var recStage = document.getElementById("rec");
   var recBar = document.getElementById("recBar");
