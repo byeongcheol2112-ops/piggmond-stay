@@ -509,16 +509,16 @@
 (function(){
   "use strict";
 
-  /* 플랫폼 정의 — 버튼은 항상 이 순서: NOL → 네이버 호텔 → 쿠팡트래블 → 마이리얼트립 (링크 있는 버튼만 표시) */
+  /* 플랫폼 정의 — 버튼은 항상 이 순서: 네이버 호텔 → NOL → 쿠팡트래블 → 마이리얼트립 (링크 있는 버튼만 표시) */
   var PLATFORMS = {
     nol:        { name:"NOL(야놀자)",  short:"NOL",       label:"NOL(야놀자) 예약하기",    mark:"N",  direct:"NOL" },
     naverhotel: { name:"네이버 호텔",  short:"네이버호텔", label:"네이버 호텔 가격비교",    mark:"네", direct:"네이버호텔" },
     coupang:    { name:"쿠팡트래블",    short:"쿠팡",      label:"쿠팡트래블 최저가 보기",  mark:"쿠", direct:"쿠팡트래블" },
     myrealtrip: { name:"마이리얼트립",  short:"리얼트립",  label:"마이리얼트립 예약하기",   mark:"리", direct:"마이리얼트립" }
   };
-  var ORDER = ["nol","naverhotel","coupang","myrealtrip"];
+  var ORDER = ["naverhotel","nol","coupang","myrealtrip"];
   var DEFAULT_DISCLOSURE = "쿠팡 파트너스, 마이리얼트립, NOL mate 활동의 일환으로 일정 수수료를 제공받습니다.";
-  var HOTEL_DISCLOSURE = "이 페이지의 일부 링크는 NOL mate·네이버 여행 커넥트·쿠팡 파트너스·마이리얼트립 제휴 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.";
+  var HOTEL_DISCLOSURE = "이 페이지의 일부 링크는 네이버 여행 커넥트·NOL mate·쿠팡 파트너스·마이리얼트립 제휴 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.";
   var LIST_TITLE = "피그몽 숙소 모음 · 번호 검색 바로가기";
 
   var listView = document.getElementById("listView");
