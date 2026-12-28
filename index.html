@@ -82,19 +82,34 @@
     box-shadow:0 6px 14px rgba(90,36,230,.28);
   }
   .go:active{filter:brightness(.95);}
+  /* 여행지(지역권) + 숙소 종류 필터 칩 — 각각 딱 1줄, 넘치면 좌→우 가로 스크롤(줄바꿈 없음) */
   .quick-row{
-    display:flex; flex-wrap:nowrap; gap:6px; padding:6px 16px 4px; margin:0 -16px;
-    overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    display:flex; flex-wrap:nowrap; align-items:center; gap:4px; padding:6px 16px 3px; margin:0 -16px;
+    overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; white-space:nowrap;
   }
   .quick-row::-webkit-scrollbar{display:none;}
   .quick-row button{
-    flex:none; height:32px; padding:0 12px; border-radius:999px; cursor:pointer;
+    flex:none; height:30px; padding:0 8px; border-radius:999px; cursor:pointer; white-space:nowrap;
     background:rgba(255,255,255,.92); border:1px solid var(--line);
     font:inherit; font-size:12.5px; font-weight:800; color:var(--ink2); letter-spacing:-.01em;
-    box-shadow:0 2px 8px rgba(48,32,90,.05); white-space:nowrap;
+    box-shadow:0 2px 8px rgba(48,32,90,.05);
+    transition:background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
   }
-  .quick-row button.hot{background:#FFF1EA; border-color:#FFD3C2; color:#D2451E;}
-  .quick-row button:active{background:#F1ECFF;}
+  .quick-row button:not([aria-pressed="true"]):active{background:#F1ECFF;}
+  #zoneRow button[aria-pressed="true"]{
+    background:linear-gradient(135deg,#8449FF 0%,#5A24E6 100%); border-color:transparent; color:#fff;
+    box-shadow:0 5px 12px rgba(90,36,230,.26);
+  }
+  .quick-row.type-row{padding-top:0; padding-bottom:4px;}
+  .quick-row.type-row button{
+    height:27px; padding:0 10px; font-size:11.5px; font-weight:800; color:#55506B;
+    background:rgba(255,255,255,.72); box-shadow:none;
+  }
+  .quick-row.type-row button:not([aria-pressed="true"]):active{background:#EAE6F5;}
+  .quick-row.type-row button[aria-pressed="true"]{
+    background:#1E1B2E; border-color:transparent; color:#fff;
+    box-shadow:0 4px 10px rgba(30,27,46,.22);
+  }
 
   .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:12px 4px 8px;}
   .sec-head h2{margin:0; font-size:17.5px; font-weight:800; letter-spacing:-.03em;}
@@ -406,15 +421,8 @@
         <button id="qGo" class="go" type="submit">찾기</button>
       </form>
     </div>
-    <div class="quick-row" id="quickRow" aria-label="빠른 검색">
-      <button type="button" class="hot" data-q="33">33. 제천</button>
-      <button type="button" class="hot" data-q="32">32. 군산</button>
-      <button type="button" class="hot" data-q="31">31. 고성</button>
-      <button type="button" data-q="남해">남해</button>
-      <button type="button" data-q="동해">동해</button>
-      <button type="button" data-q="삼척">삼척</button>
-      <button type="button" data-q="보령">보령</button>
-    </div>
+    <div class="quick-row" id="zoneRow" role="group" aria-label="여행지 필터"></div>
+    <div class="quick-row type-row" id="typeRow" role="group" aria-label="숙소 종류 필터"></div>
 
     <section id="latestSection" aria-labelledby="latestHead">
       <div class="sec-head">
@@ -534,13 +542,20 @@
   var emptyEl = document.getElementById("empty");
   var loadErr = document.getElementById("loadErr");
   var countText = document.getElementById("countText");
+  var allHead = document.getElementById("allHead");
+  var resultHead = document.getElementById("resultHead");
   var q = document.getElementById("q");
   var qClear = document.getElementById("qClear");
   var qForm = document.getElementById("searchForm");
-  var quickRow = document.getElementById("quickRow");
+  var zoneRow = document.getElementById("zoneRow");
+  var typeRow = document.getElementById("typeRow");
   var searchDock = document.getElementById("searchDock");
 
   var STAYS = [];
+  var zoneSel = null;   /* 여행지 필터: null = 전체, 예: "동해" · "서해" · "남해" · "제주" · "산·숲" · "강·호수" */
+  var typeSel = null;   /* 숙소 종류 필터: null = 전체, 예: "호텔·리조트" · "펜션·풀빌라" */
+  var ZONE_ORDER = ["동해", "서해", "남해", "제주", "산·숲", "강·호수"];
+  var TYPE_ORDER = ["호텔·리조트", "펜션·풀빌라"];
 
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -619,6 +634,79 @@
       if(matches(hay, qn)) out.push(s);
     }
     return out;
+  }
+  /* 여행지(바다·권역 감성) — stays.json의 zone 값 우선, 없으면 region으로 추정 */
+  function zoneOf(stay){
+    if(stay.zone) return stay.zone;
+    var r = String(stay.region || "");
+    if(/^제주/.test(r)) return "제주";
+    if(/^강원\s*평창/.test(r)) return "산·숲";
+    if(/^(경기|서울|인천|충북|충청)/.test(r)) return "강·호수";
+    if(/^(강원\s*(고성|속초|양양|강릉|동해|삼척)|경북\s*(포항|영덕|울진)|울산)/.test(r)) return "동해";
+    if(/^(충남\s*(보령|서천|태안)|전북\s*(군산|고창|부안)|전남\s*영광)/.test(r)) return "서해";
+    if(/^(전남|경남|부산)/.test(r)) return "남해";
+    return "";
+  }
+  /* 숙소 종류 — stays.json의 type 값 우선, 없으면 이름·훅의 키워드로 추정 */
+  function typeOf(stay){
+    if(stay.type) return stay.type;
+    var s = String([stay.name, stay.title, stay.hook, stay.search].join(" "));
+    if(/호텔|리조트|콘도|레지던스/.test(s)) return "호텔·리조트";
+    return "펜션·풀빌라";
+  }
+  /* 여행지 × 숙소 종류 교차 필터 (둘 다 null이면 전체) */
+  function filterStaysBy(){
+    var out = [];
+    for(var i=0;i<STAYS.length;i++){
+      var st = STAYS[i];
+      if(zoneSel && zoneOf(st) !== zoneSel) continue;
+      if(typeSel && typeOf(st) !== typeSel) continue;
+      out.push(st);
+    }
+    return out;
+  }
+  function filterHeading(){
+    if(zoneSel && typeSel) return zoneSel + " · " + typeSel;
+    if(zoneSel) return zoneSel + " 숙소";
+    if(typeSel) return typeSel + " 숙소";
+    return "전체 숙소";
+  }
+  /* 실제 숙소가 1곳 이상 있는 여행지·종류만 칩으로 — 여행지 맨 앞에는 '전체' */
+  function renderZoneChips(){
+    var counts = {}, i, z;
+    for(i=0;i<STAYS.length;i++){ z = zoneOf(STAYS[i]); if(z) counts[z] = (counts[z] || 0) + 1; }
+    var names = ZONE_ORDER.slice();
+    for(z in counts){ if(names.indexOf(z) === -1) names.push(z); }
+    var html = '<button type="button" data-zone="" aria-pressed="true" aria-label="여행지 전체 보기">전체</button>';
+    for(i=0;i<names.length;i++){
+      if(!counts[names[i]]) continue;
+      html += '<button type="button" data-zone="' + esc(names[i]) + '" aria-pressed="false" aria-label="' + esc(names[i] + " 여행지 숙소만 보기") + '">' + esc(names[i]) + '</button>';
+    }
+    zoneRow.innerHTML = html;
+  }
+  function renderTypeChips(){
+    var counts = {}, i, t;
+    for(i=0;i<STAYS.length;i++){ t = typeOf(STAYS[i]); if(t) counts[t] = (counts[t] || 0) + 1; }
+    var names = TYPE_ORDER.slice();
+    for(t in counts){ if(names.indexOf(t) === -1) names.push(t); }
+    var html = "";
+    for(i=0;i<names.length;i++){
+      if(!counts[names[i]]) continue;
+      html += '<button type="button" data-type="' + esc(names[i]) + '" aria-pressed="false" aria-label="' + esc(names[i] + " 숙소만 보기") + '">' + esc(names[i]) + '</button>';
+    }
+    typeRow.innerHTML = html;
+  }
+  function syncFilterChips(){
+    var btns = zoneRow.querySelectorAll("button[data-zone]");
+    for(var i=0;i<btns.length;i++){
+      var z = btns[i].getAttribute("data-zone");
+      var on = (z === "" && !zoneSel) || (zoneSel !== null && z === zoneSel);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var tbtns = typeRow.querySelectorAll("button[data-type]");
+    for(var j=0;j<tbtns.length;j++){
+      tbtns[j].setAttribute("aria-pressed", tbtns[j].getAttribute("data-type") === typeSel ? "true" : "false");
+    }
   }
   function chipsHtml(stay){
     var links = orderedLinks(stay), html = "";
@@ -781,11 +869,11 @@
     if(!recRaf && !recPaused()) recRaf = requestAnimationFrame(recTick);
   }
 
-  /* ---------- 전체 숙소: 3열 컴팩트 그리드 ---------- */
-  function renderAll(){
+  /* ---------- 전체 숙소: 3열 컴팩트 그리드 (지역권 필터 시 해당 권역만) ---------- */
+  function renderGrid(list, countLabel){
     var cards = "";
-    for(var i=0;i<STAYS.length;i++){
-      var st = STAYS[i], no = padNo(st);
+    for(var i=0;i<list.length;i++){
+      var st = list[i], no = padNo(st);
       cards +=
         '<a class="mini" href="?id=' + encodeURIComponent(st.id) + '">' +
           '<div class="mini-thumb">' +
@@ -799,7 +887,10 @@
         '</a>';
     }
     grid.innerHTML = cards;
-    countText.textContent = "총 " + STAYS.length + "곳";
+    countText.textContent = countLabel;
+  }
+  function renderAll(){
+    renderGrid(STAYS, "총 " + STAYS.length + "곳");
   }
 
   /* ---------- 검색 결과 ---------- */
@@ -837,24 +928,37 @@
   function applyFilter(){
     if(!STAYS.length) return;
     var key = q.value.trim();
-    var on = key.length > 0;
-    listView.classList.toggle("filtering", on);
+    var searchOn = key.length > 0;
+    var filterOn = !searchOn && (!!zoneSel || !!typeSel);
+    listView.classList.toggle("filtering", searchOn);
     qClear.hidden = !q.value;
-    if(!on){
+    if(!searchOn && !filterOn){
       resultsSection.hidden = true;
       latestSection.hidden = false;
       recSection.hidden = false;
       allSection.hidden = false;
       loadErr.hidden = true;
       recSetPause("filtered", false);
+      allHead.textContent = "전체 숙소";
+      renderAll();
       return;
     }
     latestSection.hidden = true;
     recSection.hidden = true;
-    allSection.hidden = true;
     recSetPause("filtered", true);
-    resultsSection.hidden = false;
-    renderResults(filterStays(key), key);
+    if(searchOn){
+      resultsSection.hidden = false;
+      allSection.hidden = true;
+      resultHead.textContent = "검색 결과";
+      renderResults(filterStays(key), key);
+    } else {
+      /* 여행지 × 숙소 종류 필터: 오늘의 숙소·추천 숙소 대신 걸러진 숙소만 3열 그리드로 */
+      resultsSection.hidden = true;
+      allSection.hidden = false;
+      allHead.textContent = filterHeading();
+      var list = filterStaysBy();
+      renderGrid(list, list.length + "곳");
+    }
     if(window.scrollY > 0) window.scrollTo(0, 0);
   }
   function go(){
@@ -872,12 +976,34 @@
   }
   function bindHubEvents(){
     q.addEventListener("input", applyFilter);
-    qClear.addEventListener("click", function(){ q.value = ""; applyFilter(); q.focus(); });
+    qClear.addEventListener("click", function(){
+      q.value = "";
+      /* 검색어를 지우면 걸려 있던 여행지·숙소 종류 필터도 함께 해제해 전체 뷰로 복귀 */
+      if(zoneSel || typeSel){ zoneSel = null; typeSel = null; syncFilterChips(); }
+      applyFilter();
+      q.focus();
+    });
     qForm.addEventListener("submit", function(e){ e.preventDefault(); go(); });
-    quickRow.addEventListener("click", function(e){
-      var btn = e.target && e.target.closest ? e.target.closest("button[data-q]") : null;
+    zoneRow.addEventListener("click", function(e){
+      var btn = e.target && e.target.closest ? e.target.closest("button[data-zone]") : null;
       if(!btn) return;
-      q.value = btn.getAttribute("data-q") || "";
+      var z = btn.getAttribute("data-zone") || "";
+      /* '전체'를 누르거나 선택된 여행지를 다시 누르면 여행지 필터 해제 */
+      if(z === "" || zoneSel === z) zoneSel = null;
+      else zoneSel = z;
+      if(q.value) q.value = "";
+      syncFilterChips();
+      applyFilter();
+      if(window.scrollY > 0) window.scrollTo(0, 0);
+    });
+    typeRow.addEventListener("click", function(e){
+      var btn = e.target && e.target.closest ? e.target.closest("button[data-type]") : null;
+      if(!btn) return;
+      var t = btn.getAttribute("data-type") || "";
+      /* 숙소 종류는 다시 누르면 해제 — 여행지 필터와 교차로 함께 걸린다 */
+      typeSel = (typeSel === t) ? null : t;
+      if(q.value) q.value = "";
+      syncFilterChips();
       applyFilter();
       if(window.scrollY > 0) window.scrollTo(0, 0);
     });
@@ -889,6 +1015,8 @@
   function renderHub(data){
     document.title = LIST_TITLE;
     STAYS = (data.stays || []).slice().sort(function(a,b){ return Number(b.id) - Number(a.id); });
+    renderZoneChips();
+    renderTypeChips();
     renderToday();
     renderAll();
     initRec();
