@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>피그몽 숙소 모음 · 번호 검색 바로가기</title>
-<meta name="description" content="피그몽이 고른 숨은 숙소 33곳. 번호나 지역을 검색하면 NOL·쿠팡트래블·마이리얼트립 최저가 비교로 바로 연결돼요.">
+<meta name="description" content="피그몽이 고른 숨은 숙소 34곳. 번호나 지역을 검색하면 NOL·네이버 호텔·쿠팡트래블·마이리얼트립 최저가 비교로 바로 연결돼요.">
 <meta name="theme-color" content="#FBF7F4">
 <meta property="og:title" content="피그몽 숙소 모음 · 번호 검색 바로가기">
-<meta property="og:description" content="번호(33)나 지역(제천·군산·남해)만 치면 최저가 비교로 바로 열려요.">
+<meta property="og:description" content="번호(34)나 지역(평창·제천·군산)만 치면 최저가 비교로 바로 열려요.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -17,7 +17,7 @@
   :root{
     --ink:#1E1B2E; --ink2:#55506B; --ink3:#8D88A3;
     --card:#fff; --line:#ECE8F3;
-    --nol:#6D3BF5; --yeogi:#FF3478; --coupang:#E52528; --myrealtrip:#0E8CF2;
+    --nol:#6D3BF5; --naverhotel:#03C75A; --coupang:#E52528; --myrealtrip:#0E8CF2;
     --hot1:#FF8B5E; --hot2:#F0552F;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
@@ -133,7 +133,7 @@
   .chips{display:flex; flex-wrap:wrap; gap:4px;}
   .chip{font-size:10.5px; font-weight:800; padding:3px 7px; border-radius:6px; line-height:1.25; letter-spacing:-.01em;}
   .chip.nol{background:#EFE8FF; color:#5626D6;}
-  .chip.yeogi{background:#FFE8F1; color:#D3226A;}
+  .chip.naverhotel{background:#E2F8EC; color:#00874A;}
   .chip.coupang{background:#FFECE9; color:#C9231C;}
   .chip.myrealtrip{background:#E5F4FF; color:#0773C8;}
 
@@ -153,7 +153,7 @@
     font-size:12.5px; font-weight:800; letter-spacing:-.01em; text-decoration:none; white-space:nowrap;
   }
   .feat-direct a.nol{background:#EFE8FF; color:#5626D6;}
-  .feat-direct a.yeogi{background:#FFE8F1; color:#C91F63;}
+  .feat-direct a.naverhotel{background:#E2F8EC; color:#00874A;}
   .feat-direct a.coupang{background:#FFECE9; color:#C9231C;}
   .feat-direct a.myrealtrip{background:#E5F4FF; color:#0773C8;}
   .feat-direct a:active{filter:brightness(.95);}
@@ -344,12 +344,19 @@
   .link-btn .label{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .link-btn .arrow{flex:none; opacity:.9;}
   .link-btn.nol{background:linear-gradient(135deg,#8449FF 0%,#5A24E6 100%);}
-  .link-btn.yeogi{background:linear-gradient(135deg,#FF5D90 0%,#F32569 100%);}
+  .link-btn.naverhotel{background:linear-gradient(135deg,#0ACB66 0%,#009D48 100%);}
   .link-btn.coupang{background:linear-gradient(135deg,#FF6A3D 0%,#E1262A 100%);}
   .link-btn.myrealtrip{background:linear-gradient(135deg,#2CB7FF 0%,#0A7BEB 100%);}
 
   .link-note{display:flex; align-items:center; justify-content:center; gap:5px; margin:13px 0 0; font-size:11.5px; color:var(--ink3); font-weight:600; letter-spacing:-.01em;}
   .link-note svg{flex:none; width:12px; height:12px;}
+
+  /* --- 호텔·리조트·모텔 전용: 버튼 바로 아래 통합 1줄 대가성 문구 --- */
+  .aff-disc{
+    margin:12px 0 0; padding:10px 12px; border-radius:12px;
+    background:rgba(255,255,255,.74); border:1px solid var(--line);
+    font-size:11.5px; line-height:1.6; color:#6C6684; font-weight:600; letter-spacing:-.015em; text-align:center;
+  }
 
   .all-link{
     display:flex; align-items:center; justify-content:center; gap:5px; height:52px; margin-top:16px;
@@ -480,6 +487,7 @@
       <p id="dHook" class="d-hook"></p>
 
       <div id="dLinks" class="links"></div>
+      <p id="dAffDisc" class="aff-disc" hidden></p>
 
       <p class="link-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
@@ -500,15 +508,16 @@
 (function(){
   "use strict";
 
-  /* 플랫폼 정의 — 버튼은 항상 이 순서: NOL → 여기어때 → 쿠팡트래블 → 마이리얼트립 */
+  /* 플랫폼 정의 — 버튼은 항상 이 순서: NOL → 네이버 호텔 → 쿠팡트래블 → 마이리얼트립 (링크 있는 버튼만 표시) */
   var PLATFORMS = {
     nol:        { name:"NOL(야놀자)",  short:"NOL",       label:"NOL(야놀자) 예약하기",    mark:"N",  direct:"NOL" },
-    yeogi:      { name:"여기어때",      short:"여기어때",  label:"여기어때 예약하기",       mark:"여", direct:"여기어때" },
+    naverhotel: { name:"네이버 호텔",  short:"네이버호텔", label:"네이버 호텔 가격비교",    mark:"네", direct:"네이버호텔" },
     coupang:    { name:"쿠팡트래블",    short:"쿠팡",      label:"쿠팡트래블 최저가 보기",  mark:"쿠", direct:"쿠팡트래블" },
     myrealtrip: { name:"마이리얼트립",  short:"리얼트립",  label:"마이리얼트립 예약하기",   mark:"리", direct:"마이리얼트립" }
   };
-  var ORDER = ["nol","yeogi","coupang","myrealtrip"];
-  var DEFAULT_DISCLOSURE = "쿠팡 파트너스, 마이리얼트립, 여기어때, NOL mate 활동의 일환으로 일정 수수료를 제공받습니다.";
+  var ORDER = ["nol","naverhotel","coupang","myrealtrip"];
+  var DEFAULT_DISCLOSURE = "쿠팡 파트너스, 마이리얼트립, NOL mate 활동의 일환으로 일정 수수료를 제공받습니다.";
+  var HOTEL_DISCLOSURE = "이 페이지의 일부 링크는 NOL mate·네이버 여행 커넥트·쿠팡 파트너스·마이리얼트립 제휴 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.";
   var LIST_TITLE = "피그몽 숙소 모음 · 번호 검색 바로가기";
 
   var listView = document.getElementById("listView");
@@ -1086,6 +1095,13 @@
         '</a>';
     }
     document.getElementById("dLinks").innerHTML = html;
+    /* 호텔·리조트·모텔(네이버 호텔 링크가 있는 숙소)은 버튼 바로 아래에 통합 1줄 대가성 문구, 하단 고지 숨김 */
+    var hasHotel = false;
+    for(var h=0;h<links.length;h++){ if(links[h].platform === "naverhotel" && links[h].url) hasHotel = true; }
+    var aff = document.getElementById("dAffDisc");
+    aff.hidden = !hasHotel;
+    aff.textContent = hasHotel ? ("※ " + HOTEL_DISCLOSURE) : "";
+    document.getElementById("discDetail").parentNode.hidden = hasHotel;
     document.getElementById("missing").hidden = links.length !== 0;
     detailView.hidden = false;
     window.scrollTo(0, 0);

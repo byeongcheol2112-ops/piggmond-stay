@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 11:16:44",
+ "updated": "2026-12-28 12:52:00",
  "profile": {
   "name": "피그몽 | 국내여행 · 숨은 숙소",
   "tagline": "남들 다 아는 곳 말고, 숨은 숙소·로컬 코스만 모아요"
@@ -63,6 +63,10 @@
     {
      "platform": "nol",
      "url": "https://nolmate.com/n/DztDdA"
+    },
+    {
+     "platform": "naverhotel",
+     "url": "https://naver.me/5QsmLOpb"
     }
    ]
   },
@@ -149,6 +153,10 @@
      "url": "https://nolmate.com/n/FySLaL"
     },
     {
+     "platform": "naverhotel",
+     "url": "https://naver.me/GKIC14Vf"
+    },
+    {
      "platform": "coupang",
      "url": "https://link.coupang.com/a/jBpNQ8I8se"
     },
@@ -173,6 +181,10 @@
     {
      "platform": "nol",
      "url": "https://nolmate.com/n/K7tvKn"
+    },
+    {
+     "platform": "naverhotel",
+     "url": "https://naver.me/5jXRnF1p"
     },
     {
      "platform": "coupang",
@@ -343,6 +355,10 @@
      "url": "https://nolmate.com/n/4YMO84"
     },
     {
+     "platform": "naverhotel",
+     "url": "https://naver.me/xqbt8OI1"
+    },
+    {
      "platform": "coupang",
      "url": "https://link.coupang.com/a/jkOsU4Cq7w"
     }
@@ -361,6 +377,10 @@
     {
      "platform": "nol",
      "url": "https://nolmate.com/n/3f5Gwz"
+    },
+    {
+     "platform": "naverhotel",
+     "url": "https://naver.me/x52sOIdk"
     },
     {
      "platform": "coupang",
