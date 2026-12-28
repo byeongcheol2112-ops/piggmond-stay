@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-28 11:16:44",
  "profile": {
   "name": "피그몽 | 국내여행 · 숨은 숙소",
   "tagline": "남들 다 아는 곳 말고, 숨은 숙소·로컬 코스만 모아요"
@@ -685,6 +685,24 @@
     {
      "platform": "coupang",
      "url": "https://link.coupang.com/a/i2b2ykV3Po"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "no": "34",
+   "title": "34. 평창 시작 풀빌라",
+   "name": "평창 시작(SIZAK) 풀빌라",
+   "region": "강원 평창",
+   "hook": "소나무 숲 속 독채 7채 · 온수 자쿠지·핀란드 사우나 무료 · 조식·아메리카노 무료 · TV 없는 숲 통창",
+   "image": "img/34.jpg",
+   "video": "assets/reels/34.mp4",
+   "introStart": 0.0,
+   "search": "평창 시작(SIZAK) 풀빌라 평창읍 장암동길 172",
+   "links": [
+    {
+     "platform": "nol",
+     "url": "https://nolmate.com/n/Q83U1w"
     }
    ]
   }
