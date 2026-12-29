@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 17:10:00",
+ "updated": "2026-12-29 10:45:00",
  "profile": {
   "name": "피그몽 | 국내여행 · 숨은 숙소",
   "tagline": "남들 다 아는 곳 말고, 숨은 숙소·로컬 코스만 모아요"
@@ -12,6 +12,26 @@
   "myrealtrip"
  ],
  "stays": [
+  {
+   "id": 35,
+   "no": "35",
+   "title": "35. 여수 라테라스 리조트",
+   "name": "여수 라테라스 리조트",
+   "region": "전남 여수",
+   "zone": "남해",
+   "type": "호텔·리조트",
+   "hook": "윈터빌리지 시즌5 · 실내 온수풀·자쿠지 · 이자카야 만카이 · 여수 밤바다 도보권",
+   "image": "img/35.jpg",
+   "video": "assets/reels/35.mp4",
+   "introStart": 0.0,
+   "search": "라테라스 리조트 여수 돌산읍 진모1길 29-12",
+   "links": [
+    {
+     "platform": "naverhotel",
+     "url": "https://naver.me/GqfacxQ8"
+    }
+   ]
+  },
   {
    "id": 33,
    "no": "33",
