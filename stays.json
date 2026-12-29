@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 13:20:00",
+ "updated": "2026-12-30 07:40:00",
  "profile": {
   "name": "피그몽 | 국내여행 · 숨은 숙소",
   "tagline": "남들 다 아는 곳 말고, 숨은 숙소·로컬 코스만 모아요"
@@ -33,6 +33,10 @@
     {
      "platform": "nol",
      "url": "https://nolmate.com/n/2qnLKc"
+    },
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jTaLsDu2yO"
     },
     {
      "platform": "myrealtrip",
