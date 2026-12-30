@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 07:40:00",
+ "updated": "2026-12-30 13:30:00",
  "profile": {
   "name": "피그몽 | 국내여행 · 숨은 숙소",
   "tagline": "남들 다 아는 곳 말고, 숨은 숙소·로컬 코스만 모아요"
@@ -823,6 +823,34 @@
     {
      "platform": "nol",
      "url": "https://nolmate.com/n/Q83U1w"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "no": "36",
+   "title": "36. 남해 품다 독채 스파 풀빌라",
+   "name": "남해 품다 독채 스파 풀빌라",
+   "region": "경남 남해",
+   "zone": "남해",
+   "type": "펜션·풀빌라",
+   "hook": "바다 절벽 위 독채 6채 · 전 객실 통창 오션뷰 · 사계절 야외 스파·숯불 바비큐·참나무 불멍",
+   "image": "img/36.jpg",
+   "video": "assets/reels/36.mp4",
+   "introStart": 0.0,
+   "search": "남해 품다 독채 스파 풀빌라 남면로 1523-21",
+   "links": [
+    {
+     "platform": "nol",
+     "url": "https://nolmate.com/n/yoVmeX"
+    },
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jTaQgJWSyq"
+    },
+    {
+     "platform": "myrealtrip",
+     "url": "https://myrealt.rip/1MO7Ma4"
     }
    ]
   }
