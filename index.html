@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>피그몽 숙소 모음 · 번호 검색 바로가기</title>
-<meta name="description" content="피그몽이 고른 숨은 숙소 34곳. 번호나 지역을 검색하면 NOL·네이버 호텔·쿠팡트래블·마이리얼트립 최저가 비교로 바로 연결돼요.">
+<meta name="description" content="피그몽이 고른 숨은 숙소 36곳. 번호나 지역을 검색하면 NOL·네이버 호텔·쿠팡트래블·마이리얼트립 최저가 비교로 바로 연결돼요.">
 <meta name="theme-color" content="#FBF7F4">
 <meta property="og:title" content="피그몽 숙소 모음 · 번호 검색 바로가기">
-<meta property="og:description" content="번호(34)나 지역(평창·제천·군산)만 치면 최저가 비교로 바로 열려요.">
+<meta property="og:description" content="번호(36)나 지역(남해·여수·제천)만 치면 최저가 비교로 바로 열려요.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -141,9 +141,21 @@
     color:#fff; font-size:13.5px; font-weight:800; letter-spacing:-.01em; text-shadow:0 1px 6px rgba(0,0,0,.4);
   }
   .feat-region svg{width:14px; height:14px; flex:none;}
+  .feat-type{
+    position:absolute; right:12px; bottom:12px; z-index:1;
+    padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.94); color:#1E1B2E;
+    font-size:11px; font-weight:800; letter-spacing:-.01em; line-height:1.3;
+    box-shadow:0 4px 12px rgba(20,12,40,.18);
+  }
   .feat-body{padding:14px 15px 15px;}
-  .feat-title{margin:0 0 6px; font-size:18.5px; font-weight:800; letter-spacing:-.035em; line-height:1.3;}
-  .feat-hook{margin:0 0 10px; font-size:13.5px; font-weight:600; color:#4C4766; line-height:1.5; letter-spacing:-.015em;}
+  .feat-title{margin:0 0 8px; font-size:18.5px; font-weight:800; letter-spacing:-.035em; line-height:1.3;}
+  /* 핵심 특징 키워드 칩 (hook을 '·' 단위로 나눠 0.5초에 읽히게) — 가격대·할인 표현은 주황 강조 */
+  .feat-tags{display:flex; flex-wrap:wrap; gap:5px; margin:0 0 12px;}
+  .tag{
+    display:inline-flex; align-items:center; max-width:100%; font-size:11.5px; font-weight:800; line-height:1.25;
+    padding:5px 8px; border-radius:8px; background:#F1EDFA; color:#4B3E86; letter-spacing:-.02em;
+  }
+  .tag.price{background:linear-gradient(135deg,#FF8A3D 0%,#F0502B 100%); color:#fff; box-shadow:0 3px 8px rgba(240,80,43,.24);}
 
   .chips{display:flex; flex-wrap:wrap; gap:4px;}
   .chip{font-size:10.5px; font-weight:800; padding:3px 7px; border-radius:6px; line-height:1.25; letter-spacing:-.01em;}
@@ -154,24 +166,27 @@
 
   .feat-cta{
     display:flex; align-items:center; justify-content:center; gap:6px;
-    height:50px; margin-top:11px; border-radius:14px;
-    background:linear-gradient(135deg, var(--hot1) 0%, var(--hot2) 100%);
+    height:48px; margin-top:0; border-radius:14px;
+    background:linear-gradient(135deg,#8449FF 0%,#5A24E6 100%);
     color:#fff; text-decoration:none; font-size:15.5px; font-weight:800; letter-spacing:-.02em;
-    box-shadow:0 10px 20px rgba(240,85,47,.28);
+    box-shadow:0 10px 20px rgba(90,36,230,.28);
   }
   .feat-cta:active{transform:translateY(1px); filter:brightness(.96);}
-  .feat-direct{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:9px;}
-  .fd-label{font-size:11px; font-weight:800; color:var(--ink3); letter-spacing:-.01em; margin-right:1px;}
+  .feat-direct{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px;}
+  .fd-label{font-size:11px; font-weight:800; color:#6B6585; letter-spacing:-.01em; margin-right:1px;}
   .feat-direct a{
     display:inline-flex; align-items:center; justify-content:center;
     min-height:36px; padding:0 11px; border-radius:10px;
     font-size:12.5px; font-weight:800; letter-spacing:-.01em; text-decoration:none; white-space:nowrap;
+    color:#fff; box-shadow:0 4px 10px rgba(40,25,80,.16);
   }
-  .feat-direct a.nol{background:#EFE8FF; color:#5626D6;}
-  .feat-direct a.naverhotel{background:#E2F8EC; color:#00874A;}
-  .feat-direct a.coupang{background:#FFECE9; color:#C9231C;}
-  .feat-direct a.myrealtrip{background:#E5F4FF; color:#0773C8;}
-  .feat-direct a:active{filter:brightness(.95);}
+  .feat-direct a.nol{background:linear-gradient(135deg,#8449FF 0%,#5A24E6 100%);}
+  .feat-direct a.naverhotel{background:linear-gradient(135deg,#0ACB66 0%,#009D48 100%);}
+  .feat-direct a.coupang{background:linear-gradient(135deg,#FF6A3D 0%,#E1262A 100%);}
+  .feat-direct a.myrealtrip{background:linear-gradient(135deg,#2CB7FF 0%,#0A7BEB 100%);}
+  .feat-direct a:active{filter:brightness(.95); transform:translateY(1px);}
+  /* 플랫폼이 4곳인 카드(예: 35·27·26)는 '바로 예약' 라벨 없이 촘촘하게 — 360px에서도 한 줄 */
+  .feat-direct.dense a{padding:0 8px;}
 
   /* --- 추천 숙소 (기존 숙소 7.5초 랜덤 로테이션) --- */
   .sec-rec{display:block; padding:12px 4px 8px;}
@@ -388,6 +403,9 @@
   .missing{margin:40px 10px; text-align:center; font-size:14px; color:var(--ink2); font-weight:600; line-height:1.7;}
   .missing a{display:inline-block; margin-top:12px; padding:10px 18px; border-radius:999px; background:#fff; border:1px solid var(--line); text-decoration:none; font-weight:800; font-size:13.5px; color:var(--ink);}
 
+  @media (max-width:339px){
+    .fd-label{display:none;}
+  }
   @media (min-width:400px){
     .top-hero h1{font-size:17.5px;}
     .top-hero p{font-size:12px;}
@@ -416,7 +434,7 @@
           <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
         </svg>
         <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="go"
-               placeholder="번호·지역·숙소명 (예: 33, 제천, 군산)" aria-label="숙소 번호 또는 지역 검색">
+               placeholder="번호·지역·숙소명 (예: 36, 남해, 여수)" aria-label="숙소 번호 또는 지역 검색">
         <button id="qClear" class="clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
         <button id="qGo" class="go" type="submit">찾기</button>
       </form>
@@ -458,7 +476,7 @@
         <span id="resultCount"></span>
       </div>
       <div id="resultList" aria-live="polite"></div>
-      <p id="empty" class="empty" hidden>검색 결과가 없어요.<span>번호(예: 33)나 지역명(제천·군산·남해)으로 찾아보세요</span></p>
+      <p id="empty" class="empty" hidden>검색 결과가 없어요.<span>번호(예: 36)나 지역명(남해·여수·제천)으로 찾아보세요</span></p>
     </section>
 
     <p id="loadErr" class="empty" hidden></p>
@@ -718,6 +736,36 @@
   }
   var PIN_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 
+  /* hook("A · B·C · D")을 '·' 단위 키워드 칩으로 쪼갠다 — 괄호 안 '·'(예: 01·02·04·06호)는 자르지 않음 */
+  function hookTags(stay){
+    var raw = String(stay.hook || "").trim();
+    if(!raw) return [];
+    var out = [], buf = "", depth = 0;
+    for(var i=0;i<raw.length;i++){
+      var ch = raw.charAt(i);
+      if(ch === "(") depth++;
+      else if(ch === ")" && depth > 0) depth--;
+      if(ch === "·" && depth === 0){ out.push(buf); buf = ""; continue; }
+      buf += ch;
+    }
+    out.push(buf);
+    var tags = [];
+    for(var k=0;k<out.length;k++){
+      var t = out[k].replace(/\s+/g, " ").trim();
+      if(t) tags.push(t);
+    }
+    return tags;
+  }
+  /* 가격대·할인 표현(예: '8만원대', '41% 특가')은 주황 강조 칩 — 없다고 지어내지 않는다 */
+  function isPriceTag(t){ return /만원|특가|\d\s*%/.test(t); }
+  function tagsHtml(stay){
+    var tags = hookTags(stay), html = "";
+    for(var i=0;i<tags.length && i<6;i++){
+      html += '<span class="tag' + (isPriceTag(tags[i]) ? ' price' : '') + '">' + esc(tags[i]) + '</span>';
+    }
+    return html;
+  }
+
   /* ---------- 큰 대표 카드 1장 (오늘의 숙소 · 추천 숙소 공용) ---------- */
   function featCardHtml(st, badge){
     var links = orderedLinks(st).filter(function(l){ return l.url && PLATFORMS[l.platform]; });
@@ -733,13 +781,13 @@
         '<span class="feat-no">NO.' + esc(padNo(st)) + '</span>' +
         (badge || '') +
         '<span class="feat-region">' + PIN_SVG + '<span>' + esc(st.region || "") + '</span></span>' +
+        (st.type ? '<span class="feat-type">' + esc(st.type) + '</span>' : '') +
       '</a>' +
       '<div class="feat-body">' +
         '<h3 class="feat-title">' + esc(st.title) + '</h3>' +
-        '<p class="feat-hook">' + esc(st.hook || "") + '</p>' +
-        '<div class="chips">' + chipsHtml(st) + '</div>' +
-        '<a class="feat-cta" href="?id=' + encodeURIComponent(st.id) + '">예약 최저가 비교 <span aria-hidden="true">→</span></a>' +
-        (direct ? '<div class="feat-direct"><span class="fd-label">바로 예약</span>' + direct + '</div>' : '') +
+        '<div class="feat-tags">' + tagsHtml(st) + '</div>' +
+        '<a class="feat-cta" href="?id=' + encodeURIComponent(st.id) + '" aria-label="' + esc("NO." + padNo(st) + " " + st.title + " 최저가 비교하기") + '">최저가 비교하기 <span aria-hidden="true">→</span></a>' +
+        (direct ? '<div class="feat-direct' + (links.length >= 4 ? ' dense' : '') + '">' + (links.length >= 4 ? '' : '<span class="fd-label">바로 예약</span>') + direct + '</div>' : '') +
       '</div>' +
     '</article>';
   }
