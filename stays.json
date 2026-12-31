@@ -853,6 +853,26 @@
      "url": "https://myrealt.rip/1MO7Ma4"
     }
    ]
+  },
+  {
+   "id": 37,
+   "no": "37",
+   "title": "37. 영천 보현산별빛테마마을",
+   "name": "보현산별빛테마마을",
+   "region": "경북 영천",
+   "zone": "대구·경북",
+   "type": "펜션·글램핑",
+   "hook": "보현산 자락 · 20도 기울어진 별자리 펜션 4동 · 글램핑 7동 · 바로 옆 천문과학관(성인 4,000원) · 별빛 아래 하룻밤",
+   "image": "img/37.jpg",
+   "video": "assets/reels/37.mp4",
+   "introStart": 0.0,
+   "search": "보현산별빛테마마을 영천 화북면 정각길 22",
+   "links": [
+    {
+     "platform": "nol",
+     "url": "https://nol.yanolja.com/stay/domestic/10070085"
+    }
+   ]
   }
  ]
 }
