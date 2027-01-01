@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 13:30:00",
+ "updated": "2027-01-01",
  "profile": {
   "name": "피그몽 | 국내여행 · 숨은 숙소",
   "tagline": "남들 다 아는 곳 말고, 숨은 숙소·로컬 코스만 모아요"
@@ -871,6 +871,30 @@
     {
      "platform": "nol",
      "url": "https://nol.yanolja.com/stay/domestic/10070085"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "no": "38",
+   "title": "38. 여수 바닷가풍경펜션",
+   "name": "여수 바닷가풍경펜션",
+   "region": "전남 여수",
+   "zone": "남해",
+   "type": "펜션",
+   "hook": "문 열면 바로 방파제 낚시터 · 통발 체험 무료 · 낚싯대·미끼 10,000원 · 개별 바비큐 · 전기차 충전",
+   "image": "img/38.jpg",
+   "video": "assets/reels/38.mp4",
+   "introStart": 0.0,
+   "search": "여수 바닷가풍경펜션 돌산읍 계동로 326-21",
+   "links": [
+    {
+     "platform": "nol",
+     "url": "https://nol.yanolja.com/stay/domestic/3011907"
+    },
+    {
+     "platform": "coupang",
+     "url": "https://link.coupang.com/a/jVBcfu3HJA"
     }
    ]
   }
